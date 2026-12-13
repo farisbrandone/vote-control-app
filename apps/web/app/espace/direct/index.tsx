@@ -105,14 +105,15 @@ function SiegesVue({ l }: { l: Sieges[] }) {
   const avec = l.filter((c) => c.recus);
   const cumul: Record<string, number> = {};
   for (const c of avec) for (const [k, n] of Object.entries(c.sieges)) cumul[k] = (cumul[k] ?? 0) + n;
-  const total = l.reduce((s, c) => s + c.total, 0), poses = somme(cumul), rang = classer(cumul), autres = rang.slice(8).reduce((x, [, n]) => x + n, 0);
+  const total = avec.reduce((s, c) => s + c.total, 0), poses = somme(cumul), rang = classer(cumul), autres = rang.slice(8).reduce((x, [, n]) => x + n, 0);
   const partiel = avec.some((c) => c.recus < c.bureaux);
   return (
     <>
       <h2>Simulation des sièges</h2>
       <p className="doux">{partiel ? 'Si le dépouillement s’arrêtait aux bureaux reçus. ' : ''}Seule l&apos;autorité compétente proclame les résultats.</p>
-      <p className="sieges">{rang.slice(0, 8).map(([k, n]) => <span key={k}><b>{nb(n)}</b> {k}</span>)}{autres > 0 && <span className="doux"><b>{nb(autres)}</b> pour {rang.length - 8} autres listes</span>}{total > poses && <span className="doux"><b>{nb(total - poses)}</b> non attribués</span>}</p>
-      <details open={l.length <= 3}><summary>{l.length > 1 ? `Détail des ${l.length} circonscriptions` : 'Règle appliquée'}</summary><ul className="lignes">{l.map((c) => <li key={c.id}>
+      <p className="sieges">{rang.slice(0, 8).map(([k, n]) => <span key={k}><b>{nb(n)}</b> {k}</span>)}{autres > 0 && <span className="doux"><b>{nb(autres)}</b> pour {rang.length - 8} autres listes</span>}{total > poses && <span className="doux"><b>{nb(total - poses)}</b> non attribués (égalité ou seuil)</span>}</p>
+      {avec.length < l.length && <p className="doux">{nb(l.length - avec.length)} {l.length - avec.length > 1 ? 'circonscriptions' : 'circonscription'} sans aucun résultat reçu, non comptées ici.</p>}
+      <details open={l.length <= 3}><summary>{l.length > 1 ? `Détail des ${avec.length} circonscriptions` : 'Règle appliquée'}</summary><ul className="lignes">{(l.length > 1 ? avec : l).map((c) => <li key={c.id}>
         <span><b>{c.nom}</b>, {c.total} {c.total > 1 ? 'sièges' : 'siège'}<small>{METHODES[c.methode]}. {nb(c.recus)} bureaux reçus sur {nb(c.bureaux)}.</small></span>
         <span className="droite">{classer(c.sieges).map(([k, n]) => `${k} ${n}`).join(', ') || '–'}{c.recus > 0 && c.nonAttribues > 0 && <small>{c.nonAttribues} non attribués</small>}</span></li>)}</ul></details>
     </>

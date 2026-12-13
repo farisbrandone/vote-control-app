@@ -9,3 +9,5 @@ next-env.d.ts
 data/photos/
 deploy/.env*
 deploy/sauvegardes/
+data/photos-demo/
+.next-demo/

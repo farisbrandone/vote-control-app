@@ -29,7 +29,7 @@ export async function demarrer(nom, port) {
   for (let i = 0; i < 450 && !prete; i++) { try { await fetch(url + '/moi'); prete = true; } catch { await new Promise((r) => setTimeout(r, 200)); } }
   if (!prete) { api.kill('SIGKILL'); throw new Error("L'API de test n'a pas démarré en 90 s"); }
   const owner = new pg.Client({ connectionString: OWNER }); await owner.connect();
-  const app = new pg.Client({ connectionString: APP }); await app.connect();
+  const app = new pg.Client({ connectionString: APP }); app.on('error', () => {}); await app.connect();
 
   async function appel(methode, chemin, { jeton, corps, ip, image } = {}) {
     const r = await fetch(url + chemin, {

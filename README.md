@@ -19,6 +19,8 @@ npm run dev:web             # http://localhost:3100 (autre terminal)
 
 La mise en ligne est décrite dans [docs/DEPLOIEMENT.md](docs/DEPLOIEMENT.md).
 
+Pour voir l'appli remplie de données fictives : `npm run demo`, puis [docs/DEMO.md](docs/DEMO.md).
+
 ## Comptes
 
 1. Un parti demande son compte sur `/inscription`.

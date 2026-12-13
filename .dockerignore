@@ -11,3 +11,6 @@ data/photos
 data/raw/osm_centre.json
 data/raw/geonames_CM.txt
 deploy
+demo
+data/photos-demo
+**/.next-demo

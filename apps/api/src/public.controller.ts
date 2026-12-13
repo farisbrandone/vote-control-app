@@ -100,13 +100,16 @@ export class PublicController {
 
   /** Chiffres retenus par une source, bureau par bureau. */
   private chiffres(s: Source, scrutin: string, ou: { territoire?: string | null; bureau?: string }): Promise<Chiffres[]> {
-    const colonnes = (cle: string, table: string) => `v.bureau, v.inscrits, v.votants, v.nuls, v.exprimes, (SELECT jsonb_object_agg(l.sigle, x.voix) FROM ${table} x JOIN liste l ON l.id = x.liste_id WHERE x.${cle} = v.id) AS voix`;
-    const lieu = `AND ($2::text IS NULL OR v.bureau = $2) AND ($3::text IS NULL OR st.commune = $3 OR st.commune LIKE $3 || '.%')`;
-    const joint = 'JOIN bureau_vote b ON b.code = v.bureau JOIN site_vote st ON st.id = b.site_id';
-    const p = [scrutin, ou.bureau ?? null, ou.territoire ?? null];
-    if (s.parti === null) return this.db.query(`SELECT ${colonnes('contribution_id', 'contribution_voix')} FROM bureau_citoyen k JOIN contribution v ON v.id = k.id ${joint} WHERE k.scrutin = $1 AND k.statut = 'concordant' ${lieu}`, p);
-    return this.db.dans({ parti: s.parti }, (q: Requete) => q<Chiffres>(`SELECT ${colonnes('saisie_id', 'saisie_voix')} FROM saisie_courante v ${joint}
-      WHERE v.scrutin = $1 ${lieu} AND v.parti_id = $4 AND ${s.filtre === 'valides' ? `v.decision = 'valide' AND $5::text[] IS NOT NULL` : `v.decision IS DISTINCT FROM 'rejete' AND NOT v.alertes && $5::text[]`}`, [...p, s.parti, GRAVES]));
+    const joint = `JOIN bureau_vote b ON b.code = v.bureau JOIN site_vote st ON st.id = b.site_id`;
+    const lieu = `($2::text IS NULL OR v.bureau = $2) AND ($3::text IS NULL OR st.commune = $3 OR st.commune LIKE $3 || '.%')`;
+    // Voix regroupées en une fois, et non bureau par bureau : à l'échelle du pays, la différence se compte en secondes.
+    const avecVoix = (choisis: string, table: string, cle: string) => `WITH v AS MATERIALIZED (${choisis}),
+      x AS (SELECT x.${cle} AS id, jsonb_object_agg(l.sigle, x.voix) AS voix FROM ${table} x JOIN v ON v.id = x.${cle} JOIN liste l ON l.id = x.liste_id GROUP BY 1)
+      SELECT v.bureau, v.inscrits, v.votants, v.nuls, v.exprimes, x.voix FROM v JOIN x USING (id)`;
+    const p = [scrutin, ou.bureau ?? null, ou.territoire ?? null], champs = 'v.id, v.bureau, v.inscrits, v.votants, v.nuls, v.exprimes';
+    if (s.parti === null) return this.db.query(avecVoix(`SELECT ${champs} FROM bureau_citoyen k JOIN contribution v ON v.id = k.id ${joint} WHERE k.scrutin = $1 AND k.statut = 'concordant' AND ${lieu}`, 'contribution_voix', 'contribution_id'), p);
+    const retenu = s.filtre === 'valides' ? `v.decision = 'valide' AND $5::text[] IS NOT NULL` : `v.decision IS DISTINCT FROM 'rejete' AND NOT v.alertes && $5::text[]`;
+    return this.db.dans({ parti: s.parti }, (q: Requete) => q<Chiffres>(avecVoix(`SELECT ${champs} FROM saisie_courante v ${joint} WHERE v.scrutin = $1 AND v.parti_id = $4 AND ${lieu} AND ${retenu}`, 'saisie_voix', 'saisie_id'), [...p, s.parti, GRAVES]));
   }
 
   /** Là où plusieurs sources ont le même bureau, disent-elles la même chose ? */

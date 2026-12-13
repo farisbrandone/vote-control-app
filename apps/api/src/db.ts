@@ -1,4 +1,4 @@
-import { Injectable, OnApplicationShutdown } from '@nestjs/common';
+import { Injectable, Logger, OnApplicationShutdown } from '@nestjs/common';
 import { Pool, PoolClient, QueryResultRow } from 'pg';
 
 export type Requete = <T extends QueryResultRow = QueryResultRow>(sql: string, params?: unknown[]) => Promise<T[]>;
@@ -11,6 +11,11 @@ export const URL_BASE = process.env.DATABASE_URL ?? DEV;
 @Injectable()
 export class Db implements OnApplicationShutdown {
   private readonly pool = new Pool({ connectionString: URL_BASE, max: Number(process.env.DB_CONNEXIONS ?? 30) });
+
+  constructor() {
+    // Base redémarrée ou réseau coupé : sans cet écouteur, une connexion au repos qui tombe arrêterait toute l'API.
+    this.pool.on('error', (e) => new Logger('Base').warn(`Connexion perdue : ${e.message}`));
+  }
 
   query: Requete = async (sql, params = []) => (await this.pool.query(sql, params)).rows as never;
 

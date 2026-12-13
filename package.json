@@ -15,7 +15,9 @@
     "dev:api": "npm run dev -w @vote/api",
     "dev:web": "npm run dev -w @vote/web",
     "admin:create": "node db/scripts/admin.mjs",
-    "test": "node --test --test-concurrency=1 tests/*.test.mjs"
+    "test": "node --test --test-concurrency=1 tests/*.test.mjs",
+    "demo": "node demo/lancer.mjs",
+    "demo:creer": "node demo/creer.mjs"
   },
   "dependencies": {
     "csv-parse": "^5.6.0",
