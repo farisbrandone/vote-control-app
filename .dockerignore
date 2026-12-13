@@ -1,0 +1,13 @@
+**/node_modules
+**/dist
+**/.next
+**/.env
+**/*.tsbuildinfo
+.git
+*.pdf
+docs
+tests
+data/photos
+data/raw/osm_centre.json
+data/raw/geonames_CM.txt
+deploy

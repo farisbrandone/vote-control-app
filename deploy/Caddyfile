@@ -1,0 +1,36 @@
+{$DOMAINE} {
+	encode zstd gzip
+	request_body {
+		max_size 5MB
+	}
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		Permissions-Policy "camera=(self), geolocation=(self), microphone=()"
+		Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data: https://tiles.openfreemap.org; connect-src 'self' https://tiles.openfreemap.org; worker-src 'self' blob:; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'"
+		-Server
+	}
+	# Direct vers l'API : les flux en direct et les photos ne passent pas par le serveur web.
+	handle_path /api/* {
+		reverse_proxy api:4100 {
+			# Redémarrage de l'API (mise à jour) : la requête patiente au lieu d'échouer.
+			lb_try_duration 20s
+			lb_try_interval 250ms
+		}
+	}
+	handle {
+		reverse_proxy web:3100 {
+			lb_try_duration 20s
+			lb_try_interval 250ms
+		}
+	}
+	log {
+		output stdout
+		format filter {
+			request>headers>Cookie delete
+			request>headers>Authorization delete
+			resp_headers>Set-Cookie delete
+		}
+	}
+}

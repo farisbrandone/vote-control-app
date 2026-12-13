@@ -1,0 +1,24 @@
+{
+  "name": "vote-control-app",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "db:up": "docker compose up -d --wait db",
+    "db:import": "node db/scripts/import.mjs",
+    "build": "npm run build --workspaces",
+    "dev:api": "npm run dev -w @vote/api",
+    "dev:web": "npm run dev -w @vote/web",
+    "admin:create": "node db/scripts/admin.mjs",
+    "test": "node --test --test-concurrency=1 tests/*.test.mjs"
+  },
+  "dependencies": {
+    "csv-parse": "^5.6.0",
+    "pg": "^8.13.0"
+  }
+}

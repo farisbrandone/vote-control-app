@@ -1,0 +1,6 @@
+[
+  { "id": "essai-municipales", "type": "municipales", "nom": "Essai municipales", "essai": true, "ouvre": "2026-12-12T00:00:00+01:00", "ferme": "2027-02-06T00:00:00+01:00", "listes": "listes_municipales.csv" },
+  { "id": "essai-legislatives", "type": "legislatives", "nom": "Essai législatives", "essai": true, "ouvre": "2026-12-12T00:00:00+01:00", "ferme": "2027-02-06T00:00:00+01:00", "listes": "listes_legislatives.csv" },
+  { "id": "municipales-2027", "type": "municipales", "nom": "Municipales 2027", "essai": false, "ouvre": "2027-02-07T18:00:00+01:00", "ferme": "2027-02-28T00:00:00+01:00", "listes": "listes_municipales.csv" },
+  { "id": "legislatives-2027", "type": "legislatives", "nom": "Législatives 2027", "essai": false, "ouvre": "2027-02-07T18:00:00+01:00", "ferme": "2027-02-28T00:00:00+01:00", "listes": "listes_legislatives.csv" }
+]

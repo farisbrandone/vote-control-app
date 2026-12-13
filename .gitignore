@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.next/
+.env
+data/raw/
+__pycache__/
+*.tsbuildinfo
+next-env.d.ts
+data/photos/
+deploy/.env*
+deploy/sauvegardes/

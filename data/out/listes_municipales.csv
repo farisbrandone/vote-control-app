@@ -1,0 +1,859 @@
+commune_pcode,region,departement,commune,sieges,parti,page
+CMR.001.001.001,Adamaoua,Djérem,Ngaoundal,31,MRC,1
+CMR.001.001.001,Adamaoua,Djérem,Ngaoundal,31,RCPU,2
+CMR.001.001.001,Adamaoua,Djérem,Ngaoundal,31,RDPC,3
+CMR.001.001.001,Adamaoua,Djérem,Ngaoundal,31,UNDP,4
+CMR.001.001.002,Adamaoua,Djérem,Tibati,35,MRC,5
+CMR.001.001.002,Adamaoua,Djérem,Tibati,35,PADDEC,6
+CMR.001.001.002,Adamaoua,Djérem,Tibati,35,RCPU,7
+CMR.001.001.002,Adamaoua,Djérem,Tibati,35,RDPC,8
+CMR.001.001.002,Adamaoua,Djérem,Tibati,35,UNDP,9
+CMR.001.002.001,Adamaoua,Faro-et-Déo,Galim-Tignere,25,RDPC,10
+CMR.001.002.001,Adamaoua,Faro-et-Déo,Galim-Tignere,25,UNDP,11
+CMR.001.002.002,Adamaoua,Faro-et-Déo,Kontcha,25,RDPC,12
+CMR.001.002.002,Adamaoua,Faro-et-Déo,Kontcha,25,UNDP,13
+CMR.001.002.003,Adamaoua,Faro-et-Déo,Mayo-Baleo,25,RDPC,14
+CMR.001.002.003,Adamaoua,Faro-et-Déo,Mayo-Baleo,25,UNDP,15
+CMR.001.002.004,Adamaoua,Faro-et-Déo,Tignere,25,ADD,16
+CMR.001.002.004,Adamaoua,Faro-et-Déo,Tignere,25,PPC,17
+CMR.001.002.004,Adamaoua,Faro-et-Déo,Tignere,25,RDPC,18
+CMR.001.002.004,Adamaoua,Faro-et-Déo,Tignere,25,UNDP,19
+CMR.001.003.001,Adamaoua,Mayo-Banyo,Bankim,31,RDPC,20
+CMR.001.003.001,Adamaoua,Mayo-Banyo,Bankim,31,UNDP,21
+CMR.001.003.002,Adamaoua,Mayo-Banyo,Banyo,41,PCRN,22
+CMR.001.003.002,Adamaoua,Mayo-Banyo,Banyo,41,RDPC,24
+CMR.001.003.002,Adamaoua,Mayo-Banyo,Banyo,41,UNDP,25
+CMR.001.003.003,Adamaoua,Mayo-Banyo,Mayo-Darle,25,RDPC,27
+CMR.001.003.003,Adamaoua,Mayo-Banyo,Mayo-Darle,25,UNDP,28
+CMR.001.004.001,Adamaoua,Mbéré,Dir,25,RDPC,29
+CMR.001.004.002,Adamaoua,Mbéré,Djohong,25,RDPC,30
+CMR.001.004.003,Adamaoua,Mbéré,Meiganga,41,PCRN,31
+CMR.001.004.003,Adamaoua,Mbéré,Meiganga,41,PSG,33
+CMR.001.004.003,Adamaoua,Mbéré,Meiganga,41,RDPC,35
+CMR.001.004.003,Adamaoua,Mbéré,Meiganga,41,UNDP,37
+CMR.001.004.004,Adamaoua,Mbéré,Ngaoui,25,RDPC,38
+CMR.001.004.004,Adamaoua,Mbéré,Ngaoui,25,UNDP,39
+CMR.001.005.001,Adamaoua,Vina,Belel,25,RDPC,40
+CMR.001.005.001,Adamaoua,Vina,Belel,25,UNDP,41
+CMR.001.005.002,Adamaoua,Vina,Martap,25,ACC,42
+CMR.001.005.002,Adamaoua,Vina,Martap,25,RDPC,43
+CMR.001.005.002,Adamaoua,Vina,Martap,25,UNDP,44
+CMR.001.005.003,Adamaoua,Vina,Mbe,25,ACC,45
+CMR.001.005.003,Adamaoua,Vina,Mbe,25,MDC,46
+CMR.001.005.003,Adamaoua,Vina,Mbe,25,RDPC,47
+CMR.001.005.003,Adamaoua,Vina,Mbe,25,UNDP,48
+CMR.001.005.004,Adamaoua,Vina,Nganha,25,RDPC,49
+CMR.001.005.004,Adamaoua,Vina,Nganha,25,SDF,50
+CMR.001.005.004,Adamaoua,Vina,Nganha,25,UNDP,51
+CMR.001.005.005,Adamaoua,Vina,Ngaoundere 1er,31,ACC,52
+CMR.001.005.005,Adamaoua,Vina,Ngaoundere 1er,31,ARN,53
+CMR.001.005.005,Adamaoua,Vina,Ngaoundere 1er,31,MRC,54
+CMR.001.005.005,Adamaoua,Vina,Ngaoundere 1er,31,PS,55
+CMR.001.005.005,Adamaoua,Vina,Ngaoundere 1er,31,RDPC,56
+CMR.001.005.005,Adamaoua,Vina,Ngaoundere 1er,31,UNDP,57
+CMR.001.005.005,Adamaoua,Vina,Ngaoundere 1er,31,UNIVERS,58
+CMR.001.005.006,Adamaoua,Vina,Ngaoundere 2e,31,ACC,59
+CMR.001.005.006,Adamaoua,Vina,Ngaoundere 2e,31,MRC,60
+CMR.001.005.006,Adamaoua,Vina,Ngaoundere 2e,31,RDPC,61
+CMR.001.005.006,Adamaoua,Vina,Ngaoundere 2e,31,UNDP,62
+CMR.001.005.007,Adamaoua,Vina,Ngaoundere 3e,31,RDPC,63
+CMR.001.005.007,Adamaoua,Vina,Ngaoundere 3e,31,UNDP,64
+CMR.001.005.007,Adamaoua,Vina,Ngaoundere 3e,31,UNIVERS,65
+CMR.001.005.008,Adamaoua,Vina,Nyambaka,25,ACC,66
+CMR.001.005.008,Adamaoua,Vina,Nyambaka,25,RDPC,67
+CMR.001.005.008,Adamaoua,Vina,Nyambaka,25,UNDP,68
+CMR.002.001.001,Centre,Haute-Sanaga,Bibey,25,RDPC,69
+CMR.002.001.002,Centre,Haute-Sanaga,Lembe Yezoum,25,RDPC,70
+CMR.002.001.003,Centre,Haute-Sanaga,Mbandjock,25,MDR,71
+CMR.002.001.003,Centre,Haute-Sanaga,Mbandjock,25,RDPC,72
+CMR.002.001.004,Centre,Haute-Sanaga,Minta,25,RDPC,73
+CMR.002.001.005,Centre,Haute-Sanaga,Nanga-Eboko,25,RDPC,74
+CMR.002.001.006,Centre,Haute-Sanaga,Nkoteng,25,RDPC,75
+CMR.002.001.007,Centre,Haute-Sanaga,Nsem,25,RDPC,76
+CMR.002.002.001,Centre,Lekié,Batchenga,25,RDPC,77
+CMR.002.002.002,Centre,Lekié,Ebebda,25,RDPC,78
+CMR.002.002.003,Centre,Lekié,Elig-Mfomo,25,FDC,79
+CMR.002.002.003,Centre,Lekié,Elig-Mfomo,25,RDPC,80
+CMR.002.002.004,Centre,Lekié,Evodoula,25,FDC,81
+CMR.002.002.004,Centre,Lekié,Evodoula,25,RDPC,82
+CMR.002.002.005,Centre,Lekié,Lobo,25,FDC,83
+CMR.002.002.005,Centre,Lekié,Lobo,25,PDC,84
+CMR.002.002.005,Centre,Lekié,Lobo,25,RDPC,85
+CMR.002.002.006,Centre,Lekié,Monatele,25,FDC,86
+CMR.002.002.006,Centre,Lekié,Monatele,25,OMP,87
+CMR.002.002.006,Centre,Lekié,Monatele,25,PAL,88
+CMR.002.002.006,Centre,Lekié,Monatele,25,PCRN,89
+CMR.002.002.006,Centre,Lekié,Monatele,25,RDPC,90
+CMR.002.002.007,Centre,Lekié,Obala,41,RDPC,91
+CMR.002.002.008,Centre,Lekié,Okola,35,RDPC,93
+CMR.002.002.009,Centre,Lekié,Saa,41,FDC,94
+CMR.002.002.009,Centre,Lekié,Saa,41,MRC,96
+CMR.002.002.009,Centre,Lekié,Saa,41,OMP,98
+CMR.002.002.009,Centre,Lekié,Saa,41,RDPC,100
+CMR.002.003.001,Centre,Mbam-et-Inoubou,Bafia,25,MRC,101
+CMR.002.003.001,Centre,Mbam-et-Inoubou,Bafia,25,PURS,102
+CMR.002.003.001,Centre,Mbam-et-Inoubou,Bafia,25,RDPC,103
+CMR.002.003.002,Centre,Mbam-et-Inoubou,Bokito,25,FDC,104
+CMR.002.003.002,Centre,Mbam-et-Inoubou,Bokito,25,PURS,105
+CMR.002.003.002,Centre,Mbam-et-Inoubou,Bokito,25,RDPC,106
+CMR.002.003.003,Centre,Mbam-et-Inoubou,Deuk,25,PCRN,107
+CMR.002.003.003,Centre,Mbam-et-Inoubou,Deuk,25,RDPC,108
+CMR.002.003.004,Centre,Mbam-et-Inoubou,Kiiki,25,PPSN,109
+CMR.002.003.004,Centre,Mbam-et-Inoubou,Kiiki,25,RDPC,110
+CMR.002.003.005,Centre,Mbam-et-Inoubou,Kon Yambetta,25,PURS,111
+CMR.002.003.005,Centre,Mbam-et-Inoubou,Kon Yambetta,25,RDPC,112
+CMR.002.003.006,Centre,Mbam-et-Inoubou,Makenene,25,MPC,113
+CMR.002.003.006,Centre,Mbam-et-Inoubou,Makenene,25,MRC,114
+CMR.002.003.006,Centre,Mbam-et-Inoubou,Makenene,25,RDPC,115
+CMR.002.003.006,Centre,Mbam-et-Inoubou,Makenene,25,UMS,116
+CMR.002.003.007,Centre,Mbam-et-Inoubou,Ndikinimeki,25,PURS,117
+CMR.002.003.007,Centre,Mbam-et-Inoubou,Ndikinimeki,25,RDPC,118
+CMR.002.003.008,Centre,Mbam-et-Inoubou,Nitoukou,25,PCRN,119
+CMR.002.003.008,Centre,Mbam-et-Inoubou,Nitoukou,25,RDPC,120
+CMR.002.003.009,Centre,Mbam-et-Inoubou,Ombessa,25,RDPC,121
+CMR.002.003.009,Centre,Mbam-et-Inoubou,Ombessa,25,URA,122
+CMR.002.004.001,Centre,Mbam-et-Kim,Mbangassina,25,PCRN,123
+CMR.002.004.001,Centre,Mbam-et-Kim,Mbangassina,25,RDPC,124
+CMR.002.004.002,Centre,Mbam-et-Kim,Ngambe-Tikar,25,RDPC,125
+CMR.002.004.002,Centre,Mbam-et-Kim,Ngambe-Tikar,25,UNDP,126
+CMR.002.004.003,Centre,Mbam-et-Kim,Ngoro,25,PCRN,127
+CMR.002.004.003,Centre,Mbam-et-Kim,Ngoro,25,RDPC,128
+CMR.002.004.004,Centre,Mbam-et-Kim,Ntui,25,RDPC,129
+CMR.002.004.005,Centre,Mbam-et-Kim,Yoko,25,RDPC,130
+CMR.002.005.001,Centre,Mefou-et-Afamba,Afanloum,25,RDPC,131
+CMR.002.005.002,Centre,Mefou-et-Afamba,Assamba,25,RDPC,139
+CMR.002.005.003,Centre,Mefou-et-Afamba,Awae,25,RDPC,132
+CMR.002.005.004,Centre,Mefou-et-Afamba,Edzendouan,25,RDPC,133
+CMR.002.005.005,Centre,Mefou-et-Afamba,Esse,25,PRP,134
+CMR.002.005.005,Centre,Mefou-et-Afamba,Esse,25,RDPC,135
+CMR.002.005.006,Centre,Mefou-et-Afamba,Mfou,25,RDPC,136
+CMR.002.005.007,Centre,Mefou-et-Afamba,Nkolafamba,25,PCRN,137
+CMR.002.005.007,Centre,Mefou-et-Afamba,Nkolafamba,25,RDPC,138
+CMR.002.005.008,Centre,Mefou-et-Afamba,Soa,25,FDC,140
+CMR.002.005.008,Centre,Mefou-et-Afamba,Soa,25,PCRN,141
+CMR.002.005.008,Centre,Mefou-et-Afamba,Soa,25,RDPC,142
+CMR.002.006.001,Centre,Mefou-et-Akono,Akono,25,RDPC,143
+CMR.002.006.002,Centre,Mefou-et-Akono,Bikok,25,RDPC,144
+CMR.002.006.003,Centre,Mefou-et-Akono,Mbankomo,25,PCRN,145
+CMR.002.006.003,Centre,Mefou-et-Akono,Mbankomo,25,RDPC,146
+CMR.002.006.004,Centre,Mefou-et-Akono,Ngoumou,25,RDPC,147
+CMR.002.007.001,Centre,Mfoundi,Yaounde 1er,41,MRC,148
+CMR.002.007.001,Centre,Mfoundi,Yaounde 1er,41,RDPC,149
+CMR.002.007.001,Centre,Mfoundi,Yaounde 1er,41,UNDP,151
+CMR.002.007.002,Centre,Mfoundi,Yaounde 2e,41,FC,153
+CMR.002.007.002,Centre,Mfoundi,Yaounde 2e,41,MRC,155
+CMR.002.007.002,Centre,Mfoundi,Yaounde 2e,41,RDPC,157
+CMR.002.007.003,Centre,Mfoundi,Yaounde 3e,41,RDPC,159
+CMR.002.007.004,Centre,Mfoundi,Yaounde 4e,61,MRC,161
+CMR.002.007.004,Centre,Mfoundi,Yaounde 4e,61,PCRN,163
+CMR.002.007.004,Centre,Mfoundi,Yaounde 4e,61,RDPC,165
+CMR.002.007.005,Centre,Mfoundi,Yaounde 5e,41,MRC,167
+CMR.002.007.005,Centre,Mfoundi,Yaounde 5e,41,PCRN,169
+CMR.002.007.005,Centre,Mfoundi,Yaounde 5e,41,RDPC,170
+CMR.002.007.006,Centre,Mfoundi,Yaounde 6e,41,MP3,172
+CMR.002.007.006,Centre,Mfoundi,Yaounde 6e,41,MRC,174
+CMR.002.007.006,Centre,Mfoundi,Yaounde 6e,41,PADDEC,176
+CMR.002.007.006,Centre,Mfoundi,Yaounde 6e,41,PCRN,178
+CMR.002.007.006,Centre,Mfoundi,Yaounde 6e,41,RDPC,180
+CMR.002.007.007,Centre,Mfoundi,Yaounde 7e,31,FDC,182
+CMR.002.007.007,Centre,Mfoundi,Yaounde 7e,31,MRC,183
+CMR.002.007.007,Centre,Mfoundi,Yaounde 7e,31,PDC,184
+CMR.002.007.007,Centre,Mfoundi,Yaounde 7e,31,RDPC,185
+CMR.002.008.001,Centre,Nyong-et-Kellé,Biyouha,25,PCRN,186
+CMR.002.008.001,Centre,Nyong-et-Kellé,Biyouha,25,RDPC,187
+CMR.002.008.002,Centre,Nyong-et-Kellé,Bondjock,25,PCRN,188
+CMR.002.008.002,Centre,Nyong-et-Kellé,Bondjock,25,RDPC,189
+CMR.002.008.003,Centre,Nyong-et-Kellé,Bot-Makak,25,PCRN,190
+CMR.002.008.003,Centre,Nyong-et-Kellé,Bot-Makak,25,PURS,191
+CMR.002.008.003,Centre,Nyong-et-Kellé,Bot-Makak,25,RDPC,192
+CMR.002.008.004,Centre,Nyong-et-Kellé,Dibang,25,PCRN,193
+CMR.002.008.004,Centre,Nyong-et-Kellé,Dibang,25,RDPC,194
+CMR.002.008.005,Centre,Nyong-et-Kellé,Eseka,25,PCRN,195
+CMR.002.008.005,Centre,Nyong-et-Kellé,Eseka,25,PURS,196
+CMR.002.008.005,Centre,Nyong-et-Kellé,Eseka,25,RDPC,197
+CMR.002.008.006,Centre,Nyong-et-Kellé,Makak,25,JOUVENCE-JCP,198
+CMR.002.008.006,Centre,Nyong-et-Kellé,Makak,25,PCRN,199
+CMR.002.008.006,Centre,Nyong-et-Kellé,Makak,25,PRAC,200
+CMR.002.008.006,Centre,Nyong-et-Kellé,Makak,25,PURS,201
+CMR.002.008.006,Centre,Nyong-et-Kellé,Makak,25,RDPC,202
+CMR.002.008.007,Centre,Nyong-et-Kellé,Matomb,25,PCRN,203
+CMR.002.008.007,Centre,Nyong-et-Kellé,Matomb,25,PRAC,204
+CMR.002.008.007,Centre,Nyong-et-Kellé,Matomb,25,RDPC,205
+CMR.002.008.007,Centre,Nyong-et-Kellé,Matomb,25,UPC,206
+CMR.002.008.007,Centre,Nyong-et-Kellé,Matomb,25,URA,207
+CMR.002.008.008,Centre,Nyong-et-Kellé,Messondo,25,PCRN,208
+CMR.002.008.008,Centre,Nyong-et-Kellé,Messondo,25,PURS,209
+CMR.002.008.008,Centre,Nyong-et-Kellé,Messondo,25,RDPC,210
+CMR.002.008.009,Centre,Nyong-et-Kellé,Ngog-Mapubi,25,PCRN,211
+CMR.002.008.009,Centre,Nyong-et-Kellé,Ngog-Mapubi,25,PURS,212
+CMR.002.008.009,Centre,Nyong-et-Kellé,Ngog-Mapubi,25,RDPC,213
+CMR.002.008.010,Centre,Nyong-et-Kellé,Nguibassal,25,PCRN,214
+CMR.002.008.010,Centre,Nyong-et-Kellé,Nguibassal,25,RDPC,215
+CMR.002.009.001,Centre,Nyong-et-Mfoumou,Akonolinga,41,RDPC,216
+CMR.002.009.002,Centre,Nyong-et-Mfoumou,Ayos,25,RDPC,217
+CMR.002.009.003,Centre,Nyong-et-Mfoumou,Endom,25,RDPC,218
+CMR.002.009.004,Centre,Nyong-et-Mfoumou,Mengang,25,RDPC,220
+CMR.002.009.005,Centre,Nyong-et-Mfoumou,Nyakokombo,25,RDPC,219
+CMR.002.010.001,Centre,Nyong-et-So'o,Akoeman,25,RDPC,221
+CMR.002.010.002,Centre,Nyong-et-So'o,Dzeng,25,RDPC,222
+CMR.002.010.003,Centre,Nyong-et-So'o,Mbalmayo,41,MRC,223
+CMR.002.010.003,Centre,Nyong-et-So'o,Mbalmayo,41,RDPC,225
+CMR.002.010.004,Centre,Nyong-et-So'o,Mengueme,25,RDPC,226
+CMR.002.010.005,Centre,Nyong-et-So'o,Ngomedzap,25,AFP,227
+CMR.002.010.005,Centre,Nyong-et-So'o,Ngomedzap,25,RDPC,228
+CMR.002.010.006,Centre,Nyong-et-So'o,Nkolmetet,25,PCRN,229
+CMR.002.010.006,Centre,Nyong-et-So'o,Nkolmetet,25,RDPC,230
+CMR.003.001.001,Est,Boumba-et-Ngoko,Gari Gombo,25,RDPC,231
+CMR.003.001.002,Est,Boumba-et-Ngoko,Moloundou,25,RDPC,232
+CMR.003.001.003,Est,Boumba-et-Ngoko,Salapoumbe,25,RDPC,233
+CMR.003.001.004,Est,Boumba-et-Ngoko,Yokadouma,41,ACTION,234
+CMR.003.001.004,Est,Boumba-et-Ngoko,Yokadouma,41,RDPC,236
+CMR.003.001.004,Est,Boumba-et-Ngoko,Yokadouma,41,UNDP,238
+CMR.003.002.001,Est,Haut-Nyong,Abong-Mbang,25,RDPC,239
+CMR.003.002.001,Est,Haut-Nyong,Abong-Mbang,25,UNIVERS,240
+CMR.003.002.002,Est,Haut-Nyong,Bebend,25,RDPC,243
+CMR.003.002.003,Est,Haut-Nyong,Dimako,25,RDPC,244
+CMR.003.002.004,Est,Haut-Nyong,Dja,25,RDPC,253
+CMR.003.002.005,Est,Haut-Nyong,Doumaintang,25,RDPC,245
+CMR.003.002.006,Est,Haut-Nyong,Doume,25,RDI,246
+CMR.003.002.006,Est,Haut-Nyong,Doume,25,RDPC,247
+CMR.003.002.007,Est,Haut-Nyong,Lomie,25,RDI,248
+CMR.003.002.007,Est,Haut-Nyong,Lomie,25,RDPC,249
+CMR.003.002.008,Est,Haut-Nyong,Mboanz,25,RDI,241
+CMR.003.002.008,Est,Haut-Nyong,Mboanz,25,RDPC,242
+CMR.003.002.009,Est,Haut-Nyong,Mboma,25,RDPC,250
+CMR.003.002.010,Est,Haut-Nyong,Messamena,25,RDPC,251
+CMR.003.002.011,Est,Haut-Nyong,Messok,25,RDPC,252
+CMR.003.002.012,Est,Haut-Nyong,Ngoyla,25,RDPC,254
+CMR.003.002.013,Est,Haut-Nyong,Nguelemendouka,25,RDPC,255
+CMR.003.002.014,Est,Haut-Nyong,Somalomo,25,RDPC,256
+CMR.003.003.001,Est,Kadey,Batouri,41,RDPC,257
+CMR.003.003.001,Est,Kadey,Batouri,41,UNDP,259
+CMR.003.003.002,Est,Kadey,Bombe,25,RDPC,260
+CMR.003.003.003,Est,Kadey,Kette,25,RDPC,261
+CMR.003.003.004,Est,Kadey,Mbang,25,RDPC,262
+CMR.003.003.004,Est,Kadey,Mbang,25,UNDP,263
+CMR.003.003.005,Est,Kadey,Mbotoro,25,RDPC,267
+CMR.003.003.006,Est,Kadey,Ndelele,25,RDPC,264
+CMR.003.003.006,Est,Kadey,Ndelele,25,UNDP,265
+CMR.003.003.007,Est,Kadey,Ndem Nam,25,RDPC,266
+CMR.003.004.001,Est,Lom-et-Djérem,Belabo,25,ANDP,268
+CMR.003.004.001,Est,Lom-et-Djérem,Belabo,25,RDPC,269
+CMR.003.004.001,Est,Lom-et-Djérem,Belabo,25,UNDP,270
+CMR.003.004.002,Est,Lom-et-Djérem,Bertoua 1er,25,RDPC,271
+CMR.003.004.003,Est,Lom-et-Djérem,Bertoua 2e,25,PCRN,272
+CMR.003.004.003,Est,Lom-et-Djérem,Bertoua 2e,25,RDPC,273
+CMR.003.004.004,Est,Lom-et-Djérem,Betare-Oya,25,FFR,274
+CMR.003.004.004,Est,Lom-et-Djérem,Betare-Oya,25,RDPC,275
+CMR.003.004.004,Est,Lom-et-Djérem,Betare-Oya,25,UNDP,276
+CMR.003.004.005,Est,Lom-et-Djérem,Diang,25,PSG,277
+CMR.003.004.005,Est,Lom-et-Djérem,Diang,25,RDPC,278
+CMR.003.004.006,Est,Lom-et-Djérem,Garoua-Boulai,25,ACC,279
+CMR.003.004.006,Est,Lom-et-Djérem,Garoua-Boulai,25,PCRN,280
+CMR.003.004.006,Est,Lom-et-Djérem,Garoua-Boulai,25,RDPC,281
+CMR.003.004.006,Est,Lom-et-Djérem,Garoua-Boulai,25,UNDP,282
+CMR.003.004.007,Est,Lom-et-Djérem,Mandjou,25,ANDP,283
+CMR.003.004.007,Est,Lom-et-Djérem,Mandjou,25,RDPC,284
+CMR.003.004.007,Est,Lom-et-Djérem,Mandjou,25,UNDP,285
+CMR.003.004.008,Est,Lom-et-Djérem,Ngoura,25,RDPC,286
+CMR.004.001.001,Extrême-Nord,Diamaré,Bogo,41,ACC,287
+CMR.004.001.001,Extrême-Nord,Diamaré,Bogo,41,RDPC,289
+CMR.004.001.002,Extrême-Nord,Diamaré,Dargala,25,ANDP,290
+CMR.004.001.002,Extrême-Nord,Diamaré,Dargala,25,RDPC,291
+CMR.004.001.002,Extrême-Nord,Diamaré,Dargala,25,RP,292
+CMR.004.001.002,Extrême-Nord,Diamaré,Dargala,25,UNDP,293
+CMR.004.001.003,Extrême-Nord,Diamaré,Gazawa,25,MDR,294
+CMR.004.001.003,Extrême-Nord,Diamaré,Gazawa,25,RDPC,295
+CMR.004.001.003,Extrême-Nord,Diamaré,Gazawa,25,RP,296
+CMR.004.001.003,Extrême-Nord,Diamaré,Gazawa,25,UDC,297
+CMR.004.001.004,Extrême-Nord,Diamaré,Maroua 1er,35,ACC,298
+CMR.004.001.004,Extrême-Nord,Diamaré,Maroua 1er,35,ANDP,299
+CMR.004.001.004,Extrême-Nord,Diamaré,Maroua 1er,35,MRC,300
+CMR.004.001.004,Extrême-Nord,Diamaré,Maroua 1er,35,RDPC,301
+CMR.004.001.004,Extrême-Nord,Diamaré,Maroua 1er,35,RP,302
+CMR.004.001.004,Extrême-Nord,Diamaré,Maroua 1er,35,UDC,303
+CMR.004.001.005,Extrême-Nord,Diamaré,Maroua 2e,35,ANDP,304
+CMR.004.001.005,Extrême-Nord,Diamaré,Maroua 2e,35,RDPC,305
+CMR.004.001.005,Extrême-Nord,Diamaré,Maroua 2e,35,RP,306
+CMR.004.001.005,Extrême-Nord,Diamaré,Maroua 2e,35,UDC,307
+CMR.004.001.006,Extrême-Nord,Diamaré,Maroua 3e,35,ANDP,308
+CMR.004.001.006,Extrême-Nord,Diamaré,Maroua 3e,35,FDP,309
+CMR.004.001.006,Extrême-Nord,Diamaré,Maroua 3e,35,PURS,310
+CMR.004.001.006,Extrême-Nord,Diamaré,Maroua 3e,35,RDPC,311
+CMR.004.001.006,Extrême-Nord,Diamaré,Maroua 3e,35,RP,312
+CMR.004.001.007,Extrême-Nord,Diamaré,Meri,41,RDPC,313
+CMR.004.001.007,Extrême-Nord,Diamaré,Meri,41,RP,315
+CMR.004.001.008,Extrême-Nord,Diamaré,Ndoukoula,25,RDPC,316
+CMR.004.001.008,Extrême-Nord,Diamaré,Ndoukoula,25,RP,317
+CMR.004.001.009,Extrême-Nord,Diamaré,Pette,25,ACC,318
+CMR.004.001.009,Extrême-Nord,Diamaré,Pette,25,RDPC,319
+CMR.004.001.009,Extrême-Nord,Diamaré,Pette,25,RP,320
+CMR.004.002.001,Extrême-Nord,Logone-et-Chari,Blangoua,31,ACC,321
+CMR.004.002.001,Extrême-Nord,Logone-et-Chari,Blangoua,31,RDPC,322
+CMR.004.002.001,Extrême-Nord,Logone-et-Chari,Blangoua,31,UNDP,323
+CMR.004.002.002,Extrême-Nord,Logone-et-Chari,Darak,25,RDPC,324
+CMR.004.002.002,Extrême-Nord,Logone-et-Chari,Darak,25,UNDP,325
+CMR.004.002.003,Extrême-Nord,Logone-et-Chari,Fotokol,41,RDPC,326
+CMR.004.002.003,Extrême-Nord,Logone-et-Chari,Fotokol,41,UNDP,328
+CMR.004.002.004,Extrême-Nord,Logone-et-Chari,Goulfey,31,RDPC,329
+CMR.004.002.005,Extrême-Nord,Logone-et-Chari,Hile-Alifa,25,RDPC,330
+CMR.004.002.005,Extrême-Nord,Logone-et-Chari,Hile-Alifa,25,UNDP,331
+CMR.004.002.006,Extrême-Nord,Logone-et-Chari,Kousseri,41,PCRN,332
+CMR.004.002.006,Extrême-Nord,Logone-et-Chari,Kousseri,41,RDPC,334
+CMR.004.002.007,Extrême-Nord,Logone-et-Chari,Logone-Birni,25,RDPC,335
+CMR.004.002.007,Extrême-Nord,Logone-et-Chari,Logone-Birni,25,RP,336
+CMR.004.002.008,Extrême-Nord,Logone-et-Chari,Makary,41,RDPC,337
+CMR.004.002.009,Extrême-Nord,Logone-et-Chari,Waza,25,RDPC,338
+CMR.004.002.009,Extrême-Nord,Logone-et-Chari,Waza,25,UNDP,339
+CMR.004.002.010,Extrême-Nord,Logone-et-Chari,Zina,25,RDPC,340
+CMR.004.002.010,Extrême-Nord,Logone-et-Chari,Zina,25,RP,341
+CMR.004.002.010,Extrême-Nord,Logone-et-Chari,Zina,25,UDC,342
+CMR.004.003.001,Extrême-Nord,Mayo-Danay,Datcheka,25,MDC,343
+CMR.004.003.001,Extrême-Nord,Mayo-Danay,Datcheka,25,RDPC,344
+CMR.004.003.002,Extrême-Nord,Mayo-Danay,Gobo,35,ANDP,345
+CMR.004.003.002,Extrême-Nord,Mayo-Danay,Gobo,35,MDC,346
+CMR.004.003.002,Extrême-Nord,Mayo-Danay,Gobo,35,RDDR,347
+CMR.004.003.002,Extrême-Nord,Mayo-Danay,Gobo,35,RDPC,348
+CMR.004.003.003,Extrême-Nord,Mayo-Danay,Guere,25,ANDP,353
+CMR.004.003.003,Extrême-Nord,Mayo-Danay,Guere,25,MRC,354
+CMR.004.003.003,Extrême-Nord,Mayo-Danay,Guere,25,RDPC,355
+CMR.004.003.004,Extrême-Nord,Mayo-Danay,Kai-Kai,35,MRC,356
+CMR.004.003.004,Extrême-Nord,Mayo-Danay,Kai-Kai,35,RDPC,357
+CMR.004.003.004,Extrême-Nord,Mayo-Danay,Kai-Kai,35,UDC,358
+CMR.004.003.004,Extrême-Nord,Mayo-Danay,Kai-Kai,35,UNDP,359
+CMR.004.003.005,Extrême-Nord,Mayo-Danay,Kalfou,25,MDC,360
+CMR.004.003.005,Extrême-Nord,Mayo-Danay,Kalfou,25,MDR,361
+CMR.004.003.005,Extrême-Nord,Mayo-Danay,Kalfou,25,MRC,362
+CMR.004.003.005,Extrême-Nord,Mayo-Danay,Kalfou,25,RDPC,363
+CMR.004.003.006,Extrême-Nord,Mayo-Danay,Kar-Hay,25,MDC,364
+CMR.004.003.006,Extrême-Nord,Mayo-Danay,Kar-Hay,25,RDPC,365
+CMR.004.003.007,Extrême-Nord,Mayo-Danay,Maga,41,MDR,366
+CMR.004.003.007,Extrême-Nord,Mayo-Danay,Maga,41,PSG,368
+CMR.004.003.007,Extrême-Nord,Mayo-Danay,Maga,41,RDPC,370
+CMR.004.003.007,Extrême-Nord,Mayo-Danay,Maga,41,UDC,372
+CMR.004.003.007,Extrême-Nord,Mayo-Danay,Maga,41,UNDP,374
+CMR.004.003.008,Extrême-Nord,Mayo-Danay,Tchatibali,25,MDC,375
+CMR.004.003.008,Extrême-Nord,Mayo-Danay,Tchatibali,25,RDPC,376
+CMR.004.003.009,Extrême-Nord,Mayo-Danay,Vele,25,CRC,349
+CMR.004.003.009,Extrême-Nord,Mayo-Danay,Vele,25,MRC,350
+CMR.004.003.009,Extrême-Nord,Mayo-Danay,Vele,25,RDPC,351
+CMR.004.003.009,Extrême-Nord,Mayo-Danay,Vele,25,UDC,352
+CMR.004.003.010,Extrême-Nord,Mayo-Danay,Wina,25,MDR,377
+CMR.004.003.010,Extrême-Nord,Mayo-Danay,Wina,25,RDPC,378
+CMR.004.003.011,Extrême-Nord,Mayo-Danay,Yagoua,41,ANDP,379
+CMR.004.003.011,Extrême-Nord,Mayo-Danay,Yagoua,41,RDPC,381
+CMR.004.003.011,Extrême-Nord,Mayo-Danay,Yagoua,41,UDC,383
+CMR.004.004.001,Extrême-Nord,Mayo-Kani,Guidiguis,25,MDC,389
+CMR.004.004.001,Extrême-Nord,Mayo-Kani,Guidiguis,25,MDR,390
+CMR.004.004.001,Extrême-Nord,Mayo-Kani,Guidiguis,25,RDPC,391
+CMR.004.004.001,Extrême-Nord,Mayo-Kani,Guidiguis,25,RP,392
+CMR.004.004.002,Extrême-Nord,Mayo-Kani,Kaele,41,MDR,393
+CMR.004.004.002,Extrême-Nord,Mayo-Kani,Kaele,41,RDPC,395
+CMR.004.004.003,Extrême-Nord,Mayo-Kani,Mindif,35,RDPC,397
+CMR.004.004.003,Extrême-Nord,Mayo-Kani,Mindif,35,UNDP,398
+CMR.004.004.004,Extrême-Nord,Mayo-Kani,Moulvoudaye,41,PCRN,399
+CMR.004.004.004,Extrême-Nord,Mayo-Kani,Moulvoudaye,41,RDPC,401
+CMR.004.004.005,Extrême-Nord,Mayo-Kani,Moutourwa,25,MRC,402
+CMR.004.004.005,Extrême-Nord,Mayo-Kani,Moutourwa,25,RDPC,403
+CMR.004.004.006,Extrême-Nord,Mayo-Kani,Porhi,25,MDC,404
+CMR.004.004.006,Extrême-Nord,Mayo-Kani,Porhi,25,RDPC,405
+CMR.004.004.007,Extrême-Nord,Mayo-Kani,Taibong,25,MDC,384
+CMR.004.004.007,Extrême-Nord,Mayo-Kani,Taibong,25,MDR,385
+CMR.004.004.007,Extrême-Nord,Mayo-Kani,Taibong,25,MRC,386
+CMR.004.004.007,Extrême-Nord,Mayo-Kani,Taibong,25,PCRN,387
+CMR.004.004.007,Extrême-Nord,Mayo-Kani,Taibong,25,RDPC,388
+CMR.004.005.001,Extrême-Nord,Mayo-Sava,Kolofata,41,RDPC,406
+CMR.004.005.001,Extrême-Nord,Mayo-Sava,Kolofata,41,UDC,408
+CMR.004.005.002,Extrême-Nord,Mayo-Sava,Mora,45,RDPC,410
+CMR.004.005.002,Extrême-Nord,Mayo-Sava,Mora,45,UDC,412
+CMR.004.005.003,Extrême-Nord,Mayo-Sava,Tokombere,41,RDPC,414
+CMR.004.005.003,Extrême-Nord,Mayo-Sava,Tokombere,41,SDF,416
+CMR.004.005.003,Extrême-Nord,Mayo-Sava,Tokombere,41,UDC,418
+CMR.004.006.001,Extrême-Nord,Mayo-Tsanaga,Bourrha,35,ACC,420
+CMR.004.006.001,Extrême-Nord,Mayo-Tsanaga,Bourrha,35,PCRN,421
+CMR.004.006.001,Extrême-Nord,Mayo-Tsanaga,Bourrha,35,RDPC,422
+CMR.004.006.001,Extrême-Nord,Mayo-Tsanaga,Bourrha,35,UNDP,423
+CMR.004.006.002,Extrême-Nord,Mayo-Tsanaga,Hina,25,ACC,424
+CMR.004.006.002,Extrême-Nord,Mayo-Tsanaga,Hina,25,RDPC,425
+CMR.004.006.003,Extrême-Nord,Mayo-Tsanaga,Koza,41,MFP,426
+CMR.004.006.003,Extrême-Nord,Mayo-Tsanaga,Koza,41,MRC,428
+CMR.004.006.003,Extrême-Nord,Mayo-Tsanaga,Koza,41,RDPC,430
+CMR.004.006.004,Extrême-Nord,Mayo-Tsanaga,Mayo-Moskota,41,MFP,440
+CMR.004.006.004,Extrême-Nord,Mayo-Tsanaga,Mayo-Moskota,41,RDPC,442
+CMR.004.006.004,Extrême-Nord,Mayo-Tsanaga,Mayo-Moskota,41,UNDP,444
+CMR.004.006.005,Extrême-Nord,Mayo-Tsanaga,Mogode,35,MFP,432
+CMR.004.006.005,Extrême-Nord,Mayo-Tsanaga,Mogode,35,PCRN,433
+CMR.004.006.005,Extrême-Nord,Mayo-Tsanaga,Mogode,35,RDPC,434
+CMR.004.006.005,Extrême-Nord,Mayo-Tsanaga,Mogode,35,UNDP,435
+CMR.004.006.006,Extrême-Nord,Mayo-Tsanaga,Mokolo,61,MRC,436
+CMR.004.006.006,Extrême-Nord,Mayo-Tsanaga,Mokolo,61,RDPC,438
+CMR.004.006.007,Extrême-Nord,Mayo-Tsanaga,Soulede-Roua,31,JOUVENCE-JCP,445
+CMR.004.006.007,Extrême-Nord,Mayo-Tsanaga,Soulede-Roua,31,MRC,446
+CMR.004.006.007,Extrême-Nord,Mayo-Tsanaga,Soulede-Roua,31,RDPC,447
+CMR.004.006.007,Extrême-Nord,Mayo-Tsanaga,Soulede-Roua,31,UNDP,448
+CMR.005.001.001,Littoral,Moungo,Bare-Bakem,25,MRN,449
+CMR.005.001.001,Littoral,Moungo,Bare-Bakem,25,RDPC,450
+CMR.005.001.001,Littoral,Moungo,Bare-Bakem,25,UR,451
+CMR.005.001.002,Littoral,Moungo,Dibombari,35,APAR,454
+CMR.005.001.002,Littoral,Moungo,Dibombari,35,CPRSR,455
+CMR.005.001.002,Littoral,Moungo,Dibombari,35,MANIDEM,456
+CMR.005.001.002,Littoral,Moungo,Dibombari,35,MRC,457
+CMR.005.001.002,Littoral,Moungo,Dibombari,35,PURS,458
+CMR.005.001.002,Littoral,Moungo,Dibombari,35,RDPC,459
+CMR.005.001.003,Littoral,Moungo,Fiko,25,RDPC,452
+CMR.005.001.003,Littoral,Moungo,Fiko,25,SDF,453
+CMR.005.001.004,Littoral,Moungo,Loum,35,RDPC,463
+CMR.005.001.005,Littoral,Moungo,Manjo,35,MRC,464
+CMR.005.001.005,Littoral,Moungo,Manjo,35,RDPC,465
+CMR.005.001.006,Littoral,Moungo,Mbanga,25,FORDAC,466
+CMR.005.001.006,Littoral,Moungo,Mbanga,25,PURS,467
+CMR.005.001.006,Littoral,Moungo,Mbanga,25,RDPC,468
+CMR.005.001.006,Littoral,Moungo,Mbanga,25,UNDP,469
+CMR.005.001.007,Littoral,Moungo,Melong,41,RDPC,470
+CMR.005.001.007,Littoral,Moungo,Melong,41,UR,472
+CMR.005.001.008,Littoral,Moungo,Mombo,25,RDPC,473
+CMR.005.001.009,Littoral,Moungo,Njombe-Penja,35,FORDAC,480
+CMR.005.001.009,Littoral,Moungo,Njombe-Penja,35,RDPC,481
+CMR.005.001.009,Littoral,Moungo,Njombe-Penja,35,SDF,482
+CMR.005.001.010,Littoral,Moungo,Nkongsamba 1er,25,MRC,474
+CMR.005.001.010,Littoral,Moungo,Nkongsamba 1er,25,RDPC,475
+CMR.005.001.011,Littoral,Moungo,Nkongsamba 2e,25,MRN,476
+CMR.005.001.011,Littoral,Moungo,Nkongsamba 2e,25,RDPC,477
+CMR.005.001.012,Littoral,Moungo,Nkongsamba 3e,25,MDP,478
+CMR.005.001.012,Littoral,Moungo,Nkongsamba 3e,25,RDPC,479
+CMR.005.001.013,Littoral,Moungo,Nlonako,25,LESDREAMERS,460
+CMR.005.001.013,Littoral,Moungo,Nlonako,25,MDP,461
+CMR.005.001.013,Littoral,Moungo,Nlonako,25,RDPC,462
+CMR.005.002.001,Littoral,Nkam,Nkondjock,25,MRC,483
+CMR.005.002.001,Littoral,Nkam,Nkondjock,25,PCRN,484
+CMR.005.002.001,Littoral,Nkam,Nkondjock,25,RDPC,485
+CMR.005.002.002,Littoral,Nkam,Nord-Makombe,25,PURS,486
+CMR.005.002.002,Littoral,Nkam,Nord-Makombe,25,RDPC,487
+CMR.005.002.003,Littoral,Nkam,Yabassi,25,MRC,488
+CMR.005.002.003,Littoral,Nkam,Yabassi,25,NMP,489
+CMR.005.002.003,Littoral,Nkam,Yabassi,25,PCRN,490
+CMR.005.002.003,Littoral,Nkam,Yabassi,25,PURS,491
+CMR.005.002.003,Littoral,Nkam,Yabassi,25,RDPC,492
+CMR.005.002.003,Littoral,Nkam,Yabassi,25,UPC,493
+CMR.005.002.004,Littoral,Nkam,Yingui,25,PCRN,494
+CMR.005.002.004,Littoral,Nkam,Yingui,25,PURS,495
+CMR.005.002.004,Littoral,Nkam,Yingui,25,RDPC,496
+CMR.005.003.001,Littoral,Sanaga-Maritime,Dibamba,25,MP3,497
+CMR.005.003.001,Littoral,Sanaga-Maritime,Dibamba,25,PCRN,498
+CMR.005.003.001,Littoral,Sanaga-Maritime,Dibamba,25,RDPC,499
+CMR.005.003.002,Littoral,Sanaga-Maritime,Dizangue,25,PCRN,500
+CMR.005.003.002,Littoral,Sanaga-Maritime,Dizangue,25,RDPC,501
+CMR.005.003.003,Littoral,Sanaga-Maritime,Edea 1er,25,FC,502
+CMR.005.003.003,Littoral,Sanaga-Maritime,Edea 1er,25,MP3,503
+CMR.005.003.003,Littoral,Sanaga-Maritime,Edea 1er,25,MRC,504
+CMR.005.003.003,Littoral,Sanaga-Maritime,Edea 1er,25,PAP,505
+CMR.005.003.003,Littoral,Sanaga-Maritime,Edea 1er,25,PCRN,506
+CMR.005.003.003,Littoral,Sanaga-Maritime,Edea 1er,25,PURS,507
+CMR.005.003.003,Littoral,Sanaga-Maritime,Edea 1er,25,RDPC,508
+CMR.005.003.003,Littoral,Sanaga-Maritime,Edea 1er,25,SDF,509
+CMR.005.003.003,Littoral,Sanaga-Maritime,Edea 1er,25,UPC,510
+CMR.005.003.004,Littoral,Sanaga-Maritime,Edea 2e,25,LL,511
+CMR.005.003.004,Littoral,Sanaga-Maritime,Edea 2e,25,MP3,512
+CMR.005.003.004,Littoral,Sanaga-Maritime,Edea 2e,25,PCRN,513
+CMR.005.003.004,Littoral,Sanaga-Maritime,Edea 2e,25,PEUPLE,514
+CMR.005.003.004,Littoral,Sanaga-Maritime,Edea 2e,25,RDPC,515
+CMR.005.003.004,Littoral,Sanaga-Maritime,Edea 2e,25,UPC,516
+CMR.005.003.005,Littoral,Sanaga-Maritime,Massock-Songloulou,25,PCRN,517
+CMR.005.003.005,Littoral,Sanaga-Maritime,Massock-Songloulou,25,RDPC,518
+CMR.005.003.005,Littoral,Sanaga-Maritime,Massock-Songloulou,25,UPC,519
+CMR.005.003.005,Littoral,Sanaga-Maritime,Massock-Songloulou,25,UPK,520
+CMR.005.003.006,Littoral,Sanaga-Maritime,Mouanko,25,MP3,521
+CMR.005.003.006,Littoral,Sanaga-Maritime,Mouanko,25,PCRN,522
+CMR.005.003.006,Littoral,Sanaga-Maritime,Mouanko,25,RDPC,523
+CMR.005.003.007,Littoral,Sanaga-Maritime,Ndom,25,PCRN,524
+CMR.005.003.007,Littoral,Sanaga-Maritime,Ndom,25,RDPC,525
+CMR.005.003.008,Littoral,Sanaga-Maritime,Ngambe,25,FC,526
+CMR.005.003.008,Littoral,Sanaga-Maritime,Ngambe,25,MPCC,527
+CMR.005.003.008,Littoral,Sanaga-Maritime,Ngambe,25,PCRN,528
+CMR.005.003.008,Littoral,Sanaga-Maritime,Ngambe,25,RDPC,529
+CMR.005.003.008,Littoral,Sanaga-Maritime,Ngambe,25,URA,530
+CMR.005.003.009,Littoral,Sanaga-Maritime,Ngwei,25,PCRN,531
+CMR.005.003.009,Littoral,Sanaga-Maritime,Ngwei,25,RDPC,532
+CMR.005.003.010,Littoral,Sanaga-Maritime,Nyanon,25,PCRN,533
+CMR.005.003.010,Littoral,Sanaga-Maritime,Nyanon,25,RDPC,534
+CMR.005.003.011,Littoral,Sanaga-Maritime,Pouma,25,PCRN,535
+CMR.005.003.011,Littoral,Sanaga-Maritime,Pouma,25,RDPC,536
+CMR.005.004.001,Littoral,Wouri,Douala 1er,41,FC,539
+CMR.005.004.001,Littoral,Wouri,Douala 1er,41,JOUVENCE-JCP,541
+CMR.005.004.001,Littoral,Wouri,Douala 1er,41,MDP,543
+CMR.005.004.001,Littoral,Wouri,Douala 1er,41,MP3,545
+CMR.005.004.001,Littoral,Wouri,Douala 1er,41,MRC,547
+CMR.005.004.001,Littoral,Wouri,Douala 1er,41,NMP,549
+CMR.005.004.001,Littoral,Wouri,Douala 1er,41,PCRN,551
+CMR.005.004.001,Littoral,Wouri,Douala 1er,41,PDC,553
+CMR.005.004.001,Littoral,Wouri,Douala 1er,41,RDPC,555
+CMR.005.004.001,Littoral,Wouri,Douala 1er,41,RPRC,557
+CMR.005.004.001,Littoral,Wouri,Douala 1er,41,SDF,559
+CMR.005.004.002,Littoral,Wouri,Douala 2e,41,MRC,561
+CMR.005.004.002,Littoral,Wouri,Douala 2e,41,NMP,563
+CMR.005.004.002,Littoral,Wouri,Douala 2e,41,PS,565
+CMR.005.004.002,Littoral,Wouri,Douala 2e,41,RDPC,567
+CMR.005.004.003,Littoral,Wouri,Douala 3e,61,JOUVENCE-JCP,569
+CMR.005.004.003,Littoral,Wouri,Douala 3e,61,MRC,571
+CMR.005.004.003,Littoral,Wouri,Douala 3e,61,PCRN,573
+CMR.005.004.003,Littoral,Wouri,Douala 3e,61,RDPC,575
+CMR.005.004.004,Littoral,Wouri,Douala 4e,41,FDC,577
+CMR.005.004.004,Littoral,Wouri,Douala 4e,41,JOUVENCE-JCP,579
+CMR.005.004.004,Littoral,Wouri,Douala 4e,41,PAP,581
+CMR.005.004.004,Littoral,Wouri,Douala 4e,41,PURS,583
+CMR.005.004.004,Littoral,Wouri,Douala 4e,41,RDPC,585
+CMR.005.004.004,Littoral,Wouri,Douala 4e,41,RUNC,587
+CMR.005.004.004,Littoral,Wouri,Douala 4e,41,SDF,589
+CMR.005.004.005,Littoral,Wouri,Douala 5e,61,MP3,591
+CMR.005.004.005,Littoral,Wouri,Douala 5e,61,MRC,593
+CMR.005.004.005,Littoral,Wouri,Douala 5e,61,MRN,595
+CMR.005.004.005,Littoral,Wouri,Douala 5e,61,PADDEC,597
+CMR.005.004.005,Littoral,Wouri,Douala 5e,61,PCRN,599
+CMR.005.004.005,Littoral,Wouri,Douala 5e,61,RDPC,601
+CMR.005.004.005,Littoral,Wouri,Douala 5e,61,SDF,603
+CMR.005.004.006,Littoral,Wouri,Douala 6e,25,RDPC,537
+CMR.005.004.006,Littoral,Wouri,Douala 6e,25,SDF,538
+CMR.006.001.001,Nord,Bénoué,Bascheo,25,RDPC,605
+CMR.006.001.001,Nord,Bénoué,Bascheo,25,UNDP,606
+CMR.006.001.002,Nord,Bénoué,Bibemi,41,ACC,607
+CMR.006.001.002,Nord,Bénoué,Bibemi,41,RDPC,609
+CMR.006.001.002,Nord,Bénoué,Bibemi,41,UNDP,611
+CMR.006.001.003,Nord,Bénoué,Dembo,25,ACC,612
+CMR.006.001.003,Nord,Bénoué,Dembo,25,RDPC,613
+CMR.006.001.003,Nord,Bénoué,Dembo,25,UNDP,614
+CMR.006.001.004,Nord,Bénoué,Demsa,25,RDPC,630
+CMR.006.001.004,Nord,Bénoué,Demsa,25,UNDP,631
+CMR.006.001.005,Nord,Bénoué,Garoua 1er,35,ACC,615
+CMR.006.001.005,Nord,Bénoué,Garoua 1er,35,ACTION,616
+CMR.006.001.005,Nord,Bénoué,Garoua 1er,35,MP3,617
+CMR.006.001.005,Nord,Bénoué,Garoua 1er,35,MRC,618
+CMR.006.001.005,Nord,Bénoué,Garoua 1er,35,PS,619
+CMR.006.001.005,Nord,Bénoué,Garoua 1er,35,RDPC,620
+CMR.006.001.005,Nord,Bénoué,Garoua 1er,35,UNDP,621
+CMR.006.001.006,Nord,Bénoué,Garoua 2e,35,ACC,622
+CMR.006.001.006,Nord,Bénoué,Garoua 2e,35,ANC,623
+CMR.006.001.006,Nord,Bénoué,Garoua 2e,35,MDR,624
+CMR.006.001.006,Nord,Bénoué,Garoua 2e,35,RDPC,625
+CMR.006.001.006,Nord,Bénoué,Garoua 2e,35,UDC,626
+CMR.006.001.006,Nord,Bénoué,Garoua 2e,35,UNDP,627
+CMR.006.001.007,Nord,Bénoué,Garoua 3e,31,MDR,628
+CMR.006.001.007,Nord,Bénoué,Garoua 3e,31,RDPC,629
+CMR.006.001.008,Nord,Bénoué,Lagdo,41,ACC,632
+CMR.006.001.008,Nord,Bénoué,Lagdo,41,MDC,634
+CMR.006.001.008,Nord,Bénoué,Lagdo,41,RDPC,636
+CMR.006.001.008,Nord,Bénoué,Lagdo,41,UDC,638
+CMR.006.001.009,Nord,Bénoué,Mayo-Hourna,25,ACC,639
+CMR.006.001.009,Nord,Bénoué,Mayo-Hourna,25,MDR,640
+CMR.006.001.009,Nord,Bénoué,Mayo-Hourna,25,RDPC,641
+CMR.006.001.010,Nord,Bénoué,Pitoa,41,ACC,647
+CMR.006.001.010,Nord,Bénoué,Pitoa,41,RDPC,649
+CMR.006.001.010,Nord,Bénoué,Pitoa,41,URDR,651
+CMR.006.001.011,Nord,Bénoué,Tcheboa,35,ACC,642
+CMR.006.001.011,Nord,Bénoué,Tcheboa,35,MFP,643
+CMR.006.001.011,Nord,Bénoué,Tcheboa,35,RDPC,644
+CMR.006.001.011,Nord,Bénoué,Tcheboa,35,RP,645
+CMR.006.001.011,Nord,Bénoué,Tcheboa,35,UNDP,646
+CMR.006.001.012,Nord,Bénoué,Touroua,25,ACC,652
+CMR.006.001.012,Nord,Bénoué,Touroua,25,ANDP,653
+CMR.006.001.012,Nord,Bénoué,Touroua,25,RDPC,654
+CMR.006.002.001,Nord,Faro,Beka,25,RDPC,655
+CMR.006.002.002,Nord,Faro,Poli,25,MDR,656
+CMR.006.002.002,Nord,Faro,Poli,25,MRC,657
+CMR.006.002.002,Nord,Faro,Poli,25,RDPC,658
+CMR.006.002.002,Nord,Faro,Poli,25,UNDP,659
+CMR.006.003.001,Nord,Mayo-Louti,Figuil,31,FDC,660
+CMR.006.003.001,Nord,Mayo-Louti,Figuil,31,MDR,661
+CMR.006.003.001,Nord,Mayo-Louti,Figuil,31,MRC,662
+CMR.006.003.001,Nord,Mayo-Louti,Figuil,31,RDPC,663
+CMR.006.003.001,Nord,Mayo-Louti,Figuil,31,UNDP,664
+CMR.006.003.002,Nord,Mayo-Louti,Guider,45,ACC,665
+CMR.006.003.002,Nord,Mayo-Louti,Guider,45,MDR,667
+CMR.006.003.002,Nord,Mayo-Louti,Guider,45,RDPC,669
+CMR.006.003.002,Nord,Mayo-Louti,Guider,45,UNDP,671
+CMR.006.003.003,Nord,Mayo-Louti,Mayo-Oulo,41,ACC,673
+CMR.006.003.003,Nord,Mayo-Louti,Mayo-Oulo,41,MDR,675
+CMR.006.003.003,Nord,Mayo-Louti,Mayo-Oulo,41,RDPC,677
+CMR.006.003.003,Nord,Mayo-Louti,Mayo-Oulo,41,UNDP,679
+CMR.006.004.001,Nord,Mayo-Rey,Madingring,31,RDPC,680
+CMR.006.004.001,Nord,Mayo-Rey,Madingring,31,UNDP,681
+CMR.006.004.002,Nord,Mayo-Rey,Rey-Bouba,41,RDPC,682
+CMR.006.004.003,Nord,Mayo-Rey,Tchollire,35,RDPC,684
+CMR.006.004.003,Nord,Mayo-Rey,Tchollire,35,UNDP,685
+CMR.006.004.004,Nord,Mayo-Rey,Touboro,41,RDPC,686
+CMR.006.004.004,Nord,Mayo-Rey,Touboro,41,UNDP,688
+CMR.007.001.001,Nord-Ouest,Boyo,Belo,41,MRC,690
+CMR.007.001.001,Nord-Ouest,Boyo,Belo,41,RDPC,692
+CMR.007.001.001,Nord-Ouest,Boyo,Belo,41,SDF,694
+CMR.007.001.001,Nord-Ouest,Boyo,Belo,41,UDP,696
+CMR.007.001.002,Nord-Ouest,Boyo,Bum,25,RDPC,699
+CMR.007.001.002,Nord-Ouest,Boyo,Bum,25,UNDP,700
+CMR.007.001.003,Nord-Ouest,Boyo,Fundong,25,RDPC,697
+CMR.007.001.003,Nord-Ouest,Boyo,Fundong,25,SDF,698
+CMR.007.001.004,Nord-Ouest,Boyo,Njinikom,25,RDPC,701
+CMR.007.001.004,Nord-Ouest,Boyo,Njinikom,25,SDF,702
+CMR.007.001.004,Nord-Ouest,Boyo,Njinikom,25,UDP,703
+CMR.007.002.001,Nord-Ouest,Bui,Jakiri,35,RDPC,708
+CMR.007.002.002,Nord-Ouest,Bui,Kumbo,41,RDPC,709
+CMR.007.002.002,Nord-Ouest,Bui,Kumbo,41,SDF,711
+CMR.007.002.003,Nord-Ouest,Bui,Mbven,25,RDPC,712
+CMR.007.002.004,Nord-Ouest,Bui,Nkum,35,RDPC,713
+CMR.007.002.004,Nord-Ouest,Bui,Nkum,35,SDF,714
+CMR.007.002.005,Nord-Ouest,Bui,Noni,25,RDPC,715
+CMR.007.002.006,Nord-Ouest,Bui,Oku,41,RDPC,704
+CMR.007.002.006,Nord-Ouest,Bui,Oku,41,SDF,706
+CMR.007.003.001,Nord-Ouest,Donga-Mantung,Ako,25,DL,716
+CMR.007.003.001,Nord-Ouest,Donga-Mantung,Ako,25,RDPC,717
+CMR.007.003.002,Nord-Ouest,Donga-Mantung,Misaje,25,ANDP,718
+CMR.007.003.002,Nord-Ouest,Donga-Mantung,Misaje,25,RDPC,719
+CMR.007.003.003,Nord-Ouest,Donga-Mantung,Ndu,41,RDPC,720
+CMR.007.003.004,Nord-Ouest,Donga-Mantung,Nkambe,41,RDPC,722
+CMR.007.003.005,Nord-Ouest,Donga-Mantung,Nwa,41,RDPC,724
+CMR.007.004.001,Nord-Ouest,Menchum,Fungom,35,MRC,734
+CMR.007.004.001,Nord-Ouest,Menchum,Fungom,35,RDPC,735
+CMR.007.004.001,Nord-Ouest,Menchum,Fungom,35,SDF,736
+CMR.007.004.002,Nord-Ouest,Menchum,Furu-Awa,25,MRC,728
+CMR.007.004.002,Nord-Ouest,Menchum,Furu-Awa,25,RDPC,729
+CMR.007.004.002,Nord-Ouest,Menchum,Furu-Awa,25,SDF,730
+CMR.007.004.003,Nord-Ouest,Menchum,Menchum-Valley,25,MRC,725
+CMR.007.004.003,Nord-Ouest,Menchum,Menchum-Valley,25,RDPC,726
+CMR.007.004.003,Nord-Ouest,Menchum,Menchum-Valley,25,SDF,727
+CMR.007.004.004,Nord-Ouest,Menchum,Wum,25,MRC,731
+CMR.007.004.004,Nord-Ouest,Menchum,Wum,25,RDPC,732
+CMR.007.004.004,Nord-Ouest,Menchum,Wum,25,SDF,733
+CMR.007.005.001,Nord-Ouest,Mezam,Bafut,35,RDPC,737
+CMR.007.005.001,Nord-Ouest,Mezam,Bafut,35,SDF,738
+CMR.007.005.002,Nord-Ouest,Mezam,Bali,35,RDPC,739
+CMR.007.005.002,Nord-Ouest,Mezam,Bali,35,SDF,740
+CMR.007.005.003,Nord-Ouest,Mezam,Bamenda 1st,31,MRC,741
+CMR.007.005.003,Nord-Ouest,Mezam,Bamenda 1st,31,RDPC,742
+CMR.007.005.003,Nord-Ouest,Mezam,Bamenda 1st,31,SDF,743
+CMR.007.005.004,Nord-Ouest,Mezam,Bamenda 2nd,31,MRC,744
+CMR.007.005.004,Nord-Ouest,Mezam,Bamenda 2nd,31,RDPC,745
+CMR.007.005.004,Nord-Ouest,Mezam,Bamenda 2nd,31,SDF,746
+CMR.007.005.005,Nord-Ouest,Mezam,Bamenda 3rd,31,RDPC,747
+CMR.007.005.005,Nord-Ouest,Mezam,Bamenda 3rd,31,SDF,748
+CMR.007.005.006,Nord-Ouest,Mezam,Santa,41,RDPC,749
+CMR.007.005.006,Nord-Ouest,Mezam,Santa,41,SDF,751
+CMR.007.005.007,Nord-Ouest,Mezam,Tubah,35,PEC,753
+CMR.007.005.007,Nord-Ouest,Mezam,Tubah,35,RDPC,754
+CMR.007.005.007,Nord-Ouest,Mezam,Tubah,35,SDF,755
+CMR.007.006.001,Nord-Ouest,Momo,Batibo,41,SDF,759
+CMR.007.006.002,Nord-Ouest,Momo,Mbengwi,25,MRC,760
+CMR.007.006.002,Nord-Ouest,Momo,Mbengwi,25,RDPC,761
+CMR.007.006.002,Nord-Ouest,Momo,Mbengwi,25,SDF,762
+CMR.007.006.003,Nord-Ouest,Momo,Ngie,25,RDPC,756
+CMR.007.006.003,Nord-Ouest,Momo,Ngie,25,SDF,757
+CMR.007.006.003,Nord-Ouest,Momo,Ngie,25,UNDP,758
+CMR.007.006.004,Nord-Ouest,Momo,Njikwa,25,RDPC,763
+CMR.007.006.005,Nord-Ouest,Momo,Widikum,25,RDPC,764
+CMR.007.007.001,Nord-Ouest,Ngo-Ketunjia,Babessi,35,RDPC,765
+CMR.007.007.002,Nord-Ouest,Ngo-Ketunjia,Balikumbat,31,RDPC,766
+CMR.007.007.003,Nord-Ouest,Ngo-Ketunjia,Ndop,41,RDPC,767
+CMR.008.001.001,Ouest,Bamboutos,Babadjou,25,BRIC,768
+CMR.008.001.001,Ouest,Bamboutos,Babadjou,25,MRC,769
+CMR.008.001.001,Ouest,Bamboutos,Babadjou,25,RDPC,770
+CMR.008.001.002,Ouest,Bamboutos,Batcham,41,MRC,771
+CMR.008.001.002,Ouest,Bamboutos,Batcham,41,RDPC,773
+CMR.008.001.003,Ouest,Bamboutos,Galim,25,MRC,774
+CMR.008.001.003,Ouest,Bamboutos,Galim,25,PSG,775
+CMR.008.001.003,Ouest,Bamboutos,Galim,25,RDPC,776
+CMR.008.001.004,Ouest,Bamboutos,Mbouda,41,MRC,777
+CMR.008.001.004,Ouest,Bamboutos,Mbouda,41,RDPC,779
+CMR.008.002.001,Ouest,Haut-Nkam,Bafang,25,FC,780
+CMR.008.002.001,Ouest,Haut-Nkam,Bafang,25,MCNC,781
+CMR.008.002.001,Ouest,Haut-Nkam,Bafang,25,MPC,782
+CMR.008.002.001,Ouest,Haut-Nkam,Bafang,25,MRC,783
+CMR.008.002.001,Ouest,Haut-Nkam,Bafang,25,RDPC,784
+CMR.008.002.001,Ouest,Haut-Nkam,Bafang,25,UMS,785
+CMR.008.002.001,Ouest,Haut-Nkam,Bafang,25,UPP,786
+CMR.008.002.002,Ouest,Haut-Nkam,Bakou,25,MPC,787
+CMR.008.002.002,Ouest,Haut-Nkam,Bakou,25,MRC,788
+CMR.008.002.002,Ouest,Haut-Nkam,Bakou,25,RDPC,789
+CMR.008.002.002,Ouest,Haut-Nkam,Bakou,25,UMS,790
+CMR.008.002.003,Ouest,Haut-Nkam,Bana,25,MPC,791
+CMR.008.002.003,Ouest,Haut-Nkam,Bana,25,MRC,792
+CMR.008.002.003,Ouest,Haut-Nkam,Bana,25,RDPC,793
+CMR.008.002.003,Ouest,Haut-Nkam,Bana,25,UPP,794
+CMR.008.002.004,Ouest,Haut-Nkam,Bandja,25,MCD,795
+CMR.008.002.004,Ouest,Haut-Nkam,Bandja,25,MPC,796
+CMR.008.002.004,Ouest,Haut-Nkam,Bandja,25,MRC,797
+CMR.008.002.004,Ouest,Haut-Nkam,Bandja,25,PNDC,798
+CMR.008.002.004,Ouest,Haut-Nkam,Bandja,25,RDPC,799
+CMR.008.002.004,Ouest,Haut-Nkam,Bandja,25,UMS,800
+CMR.008.002.004,Ouest,Haut-Nkam,Bandja,25,UPP,801
+CMR.008.002.005,Ouest,Haut-Nkam,Banka,25,MCNC,802
+CMR.008.002.005,Ouest,Haut-Nkam,Banka,25,MPC,803
+CMR.008.002.005,Ouest,Haut-Nkam,Banka,25,MRC,804
+CMR.008.002.005,Ouest,Haut-Nkam,Banka,25,RDPC,805
+CMR.008.002.005,Ouest,Haut-Nkam,Banka,25,UMS,806
+CMR.008.002.006,Ouest,Haut-Nkam,Banwa,25,FCC,807
+CMR.008.002.006,Ouest,Haut-Nkam,Banwa,25,MPC,808
+CMR.008.002.006,Ouest,Haut-Nkam,Banwa,25,RDPC,809
+CMR.008.002.006,Ouest,Haut-Nkam,Banwa,25,UMS,810
+CMR.008.002.006,Ouest,Haut-Nkam,Banwa,25,UPP,811
+CMR.008.002.007,Ouest,Haut-Nkam,Kekem,25,MPC,812
+CMR.008.002.007,Ouest,Haut-Nkam,Kekem,25,MRC,813
+CMR.008.002.007,Ouest,Haut-Nkam,Kekem,25,RDPC,814
+CMR.008.002.007,Ouest,Haut-Nkam,Kekem,25,UPP,815
+CMR.008.003.001,Ouest,Hauts-Plateaux,Baham,25,RDPC,816
+CMR.008.003.002,Ouest,Hauts-Plateaux,Bamendjou,25,PVDC,817
+CMR.008.003.002,Ouest,Hauts-Plateaux,Bamendjou,25,RDPC,818
+CMR.008.003.003,Ouest,Hauts-Plateaux,Bangou,25,RDPC,819
+CMR.008.003.004,Ouest,Hauts-Plateaux,Batie,25,MRC,820
+CMR.008.003.004,Ouest,Hauts-Plateaux,Batie,25,RDPC,821
+CMR.008.004.001,Ouest,Koung-Khi,Bayangam,25,MRC,822
+CMR.008.004.001,Ouest,Koung-Khi,Bayangam,25,RDPC,823
+CMR.008.004.002,Ouest,Koung-Khi,Djebem,25,MRC,824
+CMR.008.004.002,Ouest,Koung-Khi,Djebem,25,RDPC,825
+CMR.008.004.003,Ouest,Koung-Khi,Poumougne,41,MRC,826
+CMR.008.004.003,Ouest,Koung-Khi,Poumougne,41,PSG,828
+CMR.008.004.003,Ouest,Koung-Khi,Poumougne,41,RDPC,830
+CMR.008.005.001,Ouest,Menoua,Dschang,41,FC,832
+CMR.008.005.001,Ouest,Menoua,Dschang,41,KUMZSE,834
+CMR.008.005.001,Ouest,Menoua,Dschang,41,MRC,836
+CMR.008.005.001,Ouest,Menoua,Dschang,41,PSG,838
+CMR.008.005.001,Ouest,Menoua,Dschang,41,RDPC,840
+CMR.008.005.002,Ouest,Menoua,Fokoue,25,MRC,841
+CMR.008.005.002,Ouest,Menoua,Fokoue,25,RDPC,842
+CMR.008.005.003,Ouest,Menoua,Fongo-Tongo,25,MRC,843
+CMR.008.005.003,Ouest,Menoua,Fongo-Tongo,25,RDPC,844
+CMR.008.005.004,Ouest,Menoua,Nkong-Ni,41,MRC,845
+CMR.008.005.004,Ouest,Menoua,Nkong-Ni,41,PADDEC,847
+CMR.008.005.004,Ouest,Menoua,Nkong-Ni,41,RDPC,849
+CMR.008.005.005,Ouest,Menoua,Penka-Michel,41,KUMZSE,851
+CMR.008.005.005,Ouest,Menoua,Penka-Michel,41,MRC,853
+CMR.008.005.005,Ouest,Menoua,Penka-Michel,41,RDPC,855
+CMR.008.005.006,Ouest,Menoua,Santchou,25,MRC,856
+CMR.008.005.006,Ouest,Menoua,Santchou,25,PSG,857
+CMR.008.005.006,Ouest,Menoua,Santchou,25,RDPC,858
+CMR.008.006.001,Ouest,Mifi,Bafoussam 1er,61,MRC,859
+CMR.008.006.001,Ouest,Mifi,Bafoussam 1er,61,RDPC,861
+CMR.008.006.001,Ouest,Mifi,Bafoussam 1er,61,SDF,863
+CMR.008.006.002,Ouest,Mifi,Bafoussam 2e,35,MRC,865
+CMR.008.006.002,Ouest,Mifi,Bafoussam 2e,35,RDPC,866
+CMR.008.006.002,Ouest,Mifi,Bafoussam 2e,35,SDF,867
+CMR.008.006.002,Ouest,Mifi,Bafoussam 2e,35,UPC,868
+CMR.008.006.003,Ouest,Mifi,Bafoussam 3e,31,MP3,869
+CMR.008.006.003,Ouest,Mifi,Bafoussam 3e,31,MRC,870
+CMR.008.006.003,Ouest,Mifi,Bafoussam 3e,31,RDPC,871
+CMR.008.006.003,Ouest,Mifi,Bafoussam 3e,31,UNDP,872
+CMR.008.007.001,Ouest,Ndé,Bangangte,41,BRIC,873
+CMR.008.007.001,Ouest,Ndé,Bangangte,41,MRC,875
+CMR.008.007.001,Ouest,Ndé,Bangangte,41,RDPC,876
+CMR.008.007.002,Ouest,Ndé,Bassamba,25,MRC,877
+CMR.008.007.002,Ouest,Ndé,Bassamba,25,RDPC,878
+CMR.008.007.003,Ouest,Ndé,Bazou,25,MRC,879
+CMR.008.007.003,Ouest,Ndé,Bazou,25,RDPC,880
+CMR.008.007.004,Ouest,Ndé,Tonga,25,MRC,881
+CMR.008.007.004,Ouest,Ndé,Tonga,25,RDPC,882
+CMR.008.008.001,Ouest,Noun,Bangourain,25,RDPC,883
+CMR.008.008.001,Ouest,Noun,Bangourain,25,UDC,884
+CMR.008.008.002,Ouest,Noun,Foumban,41,RDPC,885
+CMR.008.008.002,Ouest,Noun,Foumban,41,UDC,887
+CMR.008.008.003,Ouest,Noun,Foumbot,41,RDPC,889
+CMR.008.008.003,Ouest,Noun,Foumbot,41,UDC,891
+CMR.008.008.004,Ouest,Noun,Kouoptamo,25,MRC,892
+CMR.008.008.004,Ouest,Noun,Kouoptamo,25,RDPC,893
+CMR.008.008.004,Ouest,Noun,Kouoptamo,25,UDC,894
+CMR.008.008.005,Ouest,Noun,Koutaba,25,RDPC,895
+CMR.008.008.005,Ouest,Noun,Koutaba,25,UDC,896
+CMR.008.008.006,Ouest,Noun,Magba,25,RDPC,897
+CMR.008.008.006,Ouest,Noun,Magba,25,SDF,898
+CMR.008.008.006,Ouest,Noun,Magba,25,UDC,899
+CMR.008.008.007,Ouest,Noun,Malantouen,35,RDPC,900
+CMR.008.008.007,Ouest,Noun,Malantouen,35,UDC,901
+CMR.008.008.008,Ouest,Noun,Massangam,25,RDPC,902
+CMR.008.008.008,Ouest,Noun,Massangam,25,UDC,903
+CMR.008.008.009,Ouest,Noun,Njimom,35,ACTION,904
+CMR.008.008.009,Ouest,Noun,Njimom,35,RDPC,905
+CMR.008.008.009,Ouest,Noun,Njimom,35,UDC,906
+CMR.009.001.001,Sud,Dja-et-Lobo,Bengbis,25,MNC,907
+CMR.009.001.001,Sud,Dja-et-Lobo,Bengbis,25,RDPC,908
+CMR.009.001.002,Sud,Dja-et-Lobo,Djoum,25,RDPC,909
+CMR.009.001.003,Sud,Dja-et-Lobo,Meyomessala,35,RDPC,910
+CMR.009.001.004,Sud,Dja-et-Lobo,Meyomessi,25,RDPC,911
+CMR.009.001.005,Sud,Dja-et-Lobo,Mintom,25,RDPC,912
+CMR.009.001.006,Sud,Dja-et-Lobo,Oveng,25,RDPC,913
+CMR.009.001.007,Sud,Dja-et-Lobo,Sangmelima,35,RDPC,914
+CMR.009.001.008,Sud,Dja-et-Lobo,Zoetele,25,RDPC,915
+CMR.009.002.001,Sud,Mvila,Biwong-Bane,25,RDPC,916
+CMR.009.002.002,Sud,Mvila,Biwong-Bulu,25,RDPC,917
+CMR.009.002.003,Sud,Mvila,Ebolowa 1er,31,RDPC,918
+CMR.009.002.004,Sud,Mvila,Ebolowa 2e,31,RDPC,919
+CMR.009.002.005,Sud,Mvila,Efoulan,25,RDPC,920
+CMR.009.002.006,Sud,Mvila,Mengong,25,RDPC,921
+CMR.009.002.007,Sud,Mvila,Mvangane,25,RDPC,922
+CMR.009.002.008,Sud,Mvila,Ngoulemakong,25,RDPC,923
+CMR.009.002.008,Sud,Mvila,Ngoulemakong,25,SDF,924
+CMR.009.003.001,Sud,Océan,Akom 2,25,PCRN,925
+CMR.009.003.001,Sud,Océan,Akom 2,25,RDPC,926
+CMR.009.003.002,Sud,Océan,Bipindi,25,RDPC,927
+CMR.009.003.003,Sud,Océan,Campo,25,PCPRSR,928
+CMR.009.003.003,Sud,Océan,Campo,25,RDPC,929
+CMR.009.003.004,Sud,Océan,Kribi 1er,31,PCRN,930
+CMR.009.003.004,Sud,Océan,Kribi 1er,31,RDPC,931
+CMR.009.003.004,Sud,Océan,Kribi 1er,31,SDF,932
+CMR.009.003.005,Sud,Océan,Kribi 2e,31,PCRN,933
+CMR.009.003.005,Sud,Océan,Kribi 2e,31,PRINCE,934
+CMR.009.003.005,Sud,Océan,Kribi 2e,31,RDPC,935
+CMR.009.003.006,Sud,Océan,Lokoundje,25,RDPC,936
+CMR.009.003.007,Sud,Océan,Lolodorf,25,PADDEC,937
+CMR.009.003.007,Sud,Océan,Lolodorf,25,PCRN,938
+CMR.009.003.007,Sud,Océan,Lolodorf,25,RDPC,939
+CMR.009.003.008,Sud,Océan,Mvengue,25,RDPC,940
+CMR.009.003.009,Sud,Océan,Niete,25,RDPC,941
+CMR.009.004.001,Sud,Vallée-du-Ntem,Ambam,25,RDPC,942
+CMR.009.004.002,Sud,Vallée-du-Ntem,Kye-Ossi,25,MRC,943
+CMR.009.004.002,Sud,Vallée-du-Ntem,Kye-Ossi,25,RDPC,944
+CMR.009.004.003,Sud,Vallée-du-Ntem,Maan,25,RDPC,945
+CMR.009.004.004,Sud,Vallée-du-Ntem,Olamze,25,RDPC,946
+CMR.010.001.001,Sud-Ouest,Fako,Buea,41,MRC,947
+CMR.010.001.001,Sud-Ouest,Fako,Buea,41,RDPC,949
+CMR.010.001.001,Sud-Ouest,Fako,Buea,41,SDF,951
+CMR.010.001.001,Sud-Ouest,Fako,Buea,41,UPC,953
+CMR.010.001.001,Sud-Ouest,Fako,Buea,41,USDP,955
+CMR.010.001.002,Sud-Ouest,Fako,Limbe 1st,25,APF,957
+CMR.010.001.002,Sud-Ouest,Fako,Limbe 1st,25,RDPC,958
+CMR.010.001.003,Sud-Ouest,Fako,Limbe 2nd,25,RDPC,959
+CMR.010.001.003,Sud-Ouest,Fako,Limbe 2nd,25,SDF,960
+CMR.010.001.004,Sud-Ouest,Fako,Limbe 3rd,25,RDPC,961
+CMR.010.001.005,Sud-Ouest,Fako,Muyuka,41,RDPC,962
+CMR.010.001.006,Sud-Ouest,Fako,Tiko,41,MRC,964
+CMR.010.001.006,Sud-Ouest,Fako,Tiko,41,RDPC,966
+CMR.010.001.006,Sud-Ouest,Fako,Tiko,41,SDF,968
+CMR.010.001.007,Sud-Ouest,Fako,West-Coast,25,RDPC,956
+CMR.010.002.001,Sud-Ouest,Kupe-Manenguba,Bangem,25,PCRN,969
+CMR.010.002.001,Sud-Ouest,Kupe-Manenguba,Bangem,25,RDPC,970
+CMR.010.002.002,Sud-Ouest,Kupe-Manenguba,Nguti,25,RDPC,971
+CMR.010.002.003,Sud-Ouest,Kupe-Manenguba,Tombel,35,RDPC,972
+CMR.010.002.003,Sud-Ouest,Kupe-Manenguba,Tombel,35,UNDP,973
+CMR.010.003.001,Sud-Ouest,Lebialem,Alou,31,RDPC,974
+CMR.010.003.002,Sud-Ouest,Lebialem,Fontem,31,MRC,975
+CMR.010.003.002,Sud-Ouest,Lebialem,Fontem,31,RDPC,976
+CMR.010.003.003,Sud-Ouest,Lebialem,Wabane,31,PURS,977
+CMR.010.003.003,Sud-Ouest,Lebialem,Wabane,31,RDPC,978
+CMR.010.004.001,Sud-Ouest,Manyu,Akwaya,35,RDPC,979
+CMR.010.004.001,Sud-Ouest,Manyu,Akwaya,35,SDF,980
+CMR.010.004.002,Sud-Ouest,Manyu,Eyumodjock,25,RDPC,981
+CMR.010.004.003,Sud-Ouest,Manyu,Mamfe,25,RDPC,982
+CMR.010.004.004,Sud-Ouest,Manyu,Upper Bayang,25,RDPC,983
+CMR.010.005.001,Sud-Ouest,Meme,Konye,35,RDPC,984
+CMR.010.005.002,Sud-Ouest,Meme,Kumba 1st,25,RDPC,985
+CMR.010.005.002,Sud-Ouest,Meme,Kumba 1st,25,SDF,986
+CMR.010.005.003,Sud-Ouest,Meme,Kumba 2nd,25,MRC,987
+CMR.010.005.003,Sud-Ouest,Meme,Kumba 2nd,25,RDPC,988
+CMR.010.005.003,Sud-Ouest,Meme,Kumba 2nd,25,SDF,989
+CMR.010.005.004,Sud-Ouest,Meme,Kumba 3rd,25,MRC,990
+CMR.010.005.004,Sud-Ouest,Meme,Kumba 3rd,25,RDPC,991
+CMR.010.005.004,Sud-Ouest,Meme,Kumba 3rd,25,SDF,992
+CMR.010.005.005,Sud-Ouest,Meme,Mbonge,45,RDPC,993
+CMR.010.006.001,Sud-Ouest,Ndian,Bamusso,25,RDPC,994
+CMR.010.006.002,Sud-Ouest,Ndian,Dikome Balue,25,RDPC,995
+CMR.010.006.003,Sud-Ouest,Ndian,Ekondo Titi,31,RDPC,996
+CMR.010.006.004,Sud-Ouest,Ndian,Idabato,25,RDPC,997
+CMR.010.006.005,Sud-Ouest,Ndian,Isangele,25,RDPC,998
+CMR.010.006.006,Sud-Ouest,Ndian,Kombo Abedimo,25,RDPC,999
+CMR.010.006.008,Sud-Ouest,Ndian,Mundemba,25,RDPC,1000
+CMR.010.006.008,Sud-Ouest,Ndian,Mundemba,25,SDF,1001
+CMR.010.006.009,Sud-Ouest,Ndian,Toko,25,RDPC,1002
+CMR.010.006.009,Sud-Ouest,Ndian,Toko,25,SDF,1003

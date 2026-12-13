@@ -1,0 +1,84 @@
+# Production : docker compose -f deploy/compose.yml --env-file deploy/.env up -d
+name: vote-prod
+x-commun: &commun
+  restart: unless-stopped
+  logging: { driver: json-file, options: { max-size: "20m", max-file: "5" } }
+  security_opt: ["no-new-privileges:true"]
+
+services:
+  db:
+    <<: *commun
+    image: postgis/postgis:15-3.4
+    # Réglages pour un serveur de 8 Go ; voir docs/DEPLOIEMENT.md.
+    command: postgres -c shared_buffers=${PG_SHARED_BUFFERS:-2GB} -c effective_cache_size=${PG_CACHE:-5GB} -c work_mem=32MB -c maintenance_work_mem=256MB -c max_connections=100 -c random_page_cost=1.1 -c wal_compression=on
+    shm_size: 512mb
+    environment:
+      POSTGRES_DB: vote
+      POSTGRES_USER: vote
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?}
+    volumes: ["db:/var/lib/postgresql/data"]
+    networks: [interne]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U vote -d vote -h 127.0.0.1"], interval: 5s, retries: 30 }
+    stop_grace_period: 60s
+
+  # Migrations et données de référence : s'exécute à chaque déploiement, puis s'arrête.
+  migration:
+    <<: *commun
+    restart: "no"
+    image: vote-api
+    build: { context: .., dockerfile: deploy/Dockerfile, target: api }
+    command: node db/scripts/import.mjs
+    environment:
+      OWNER_DATABASE_URL: postgres://vote:${DB_PASSWORD:?}@db:5432/vote
+      APP_DB_PASSWORD: ${APP_DB_PASSWORD:?}
+    networks: [interne]
+    depends_on: { db: { condition: service_healthy } }
+
+  api:
+    <<: *commun
+    image: vote-api
+    environment:
+      DATABASE_URL: postgres://vote_app:${APP_DB_PASSWORD:?}@db:5432/vote
+      TRUST_PROXY: uniquelocal
+    volumes: ["photos:/photos"]
+    networks: [interne, publique]
+    depends_on: { migration: { condition: service_completed_successfully } }
+    healthcheck: { test: ["CMD", "wget", "-qO-", "http://127.0.0.1:4100/sante"], interval: 10s, timeout: 5s, retries: 6, start_period: 20s }
+    stop_grace_period: 30s
+
+  web:
+    <<: *commun
+    image: vote-web
+    build: { context: .., dockerfile: deploy/Dockerfile, target: web }
+    networks: [publique]
+    healthcheck: { test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3100/connexion"], interval: 15s, timeout: 5s, retries: 6, start_period: 20s }
+
+  proxy:
+    <<: *commun
+    image: caddy:2-alpine
+    environment: { DOMAINE: "${DOMAINE:?}" }
+    ports: ["${HTTP_PORT:-80}:80", "${HTTPS_PORT:-443}:443", "${HTTPS_PORT:-443}:443/udp"]
+    volumes: ["./Caddyfile:/etc/caddy/Caddyfile:ro", "caddy:/data"]
+    networks: [publique]
+    healthcheck: { test: ["CMD", "wget", "-qO-", "http://127.0.0.1:2019/config/"], interval: 5s, timeout: 3s, retries: 12 }
+    depends_on: { api: { condition: service_healthy }, web: { condition: service_healthy } }
+
+  sauvegarde:
+    <<: *commun
+    image: postgis/postgis:15-3.4
+    entrypoint: ["bash", "/sauvegarder.sh"]
+    environment:
+      PGHOST: db
+      PGUSER: vote
+      PGDATABASE: vote
+      PGPASSWORD: ${DB_PASSWORD:?}
+      INTERVALLE_MIN: ${SAUVEGARDE_MIN:-60}
+    volumes: ["./sauvegarder.sh:/sauvegarder.sh:ro", "${SAUVEGARDES_DIR:-./sauvegardes}:/sauvegardes"]
+    networks: [interne]
+    depends_on: { db: { condition: service_healthy } }
+
+volumes: { db: {}, photos: {}, caddy: {} }
+networks:
+  publique: {}
+  # Sans accès à Internet ni port publié : la base n'est joignable que par l'API.
+  interne: { internal: true }
