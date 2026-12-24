@@ -74,7 +74,9 @@ test('envoi, renvoi sans doublon, photo', async () => {
   ok(await appel('PUT', url, { jeton: controleur, image: JPEG })); ok(await appel('PUT', url, { jeton: controleur, image: JPEG }));
   assert.equal((await appel('PUT', url, { jeton: controleur, image: Buffer.concat([JPEG, JPEG]) })).s, 409);
   assert.equal((await appel('PUT', `/parti/saisies/${premiere.id}/photos/${randomUUID()}`, { jeton: controleur, image: Buffer.alloc(500, 1) })).s, 400);
-  assert.equal((await appel('PUT', `/parti/saisies/${premiere.id}/photos/${randomUUID()}`, { jeton: controleur, image: Buffer.concat([JPEG, Buffer.alloc(5e6)]) })).s, 413);
+  // Photo trop lourde : refusée (413), ou connexion coupée par le serveur avant la fin de l'envoi.
+  const lourde = await appel('PUT', `/parti/saisies/${premiere.id}/photos/${randomUUID()}`, { jeton: controleur, image: Buffer.concat([JPEG, Buffer.alloc(5e6)]) }).catch((e) => ({ s: e.cause?.code }));
+  assert.ok([413, 'EPIPE', 'ECONNRESET'].includes(lourde.s), String(lourde.s));
   const f = await fiche(controleur);
   assert.equal(f.versions.length, 1); assert.equal(f.photos.length, 1);
   assert.ok(JPEG.equals(ok(await appel('GET', `/parti/photos/${id}`, { jeton: superviseur }))));
