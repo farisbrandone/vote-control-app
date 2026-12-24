@@ -74,10 +74,10 @@ export class Valider<T extends ZodTypeAny> implements PipeTransform {
   }
 }
 
-const texte = (champ: string, max = 120) => z.string({ required_error: `${champ} : champ obligatoire.` }).trim()
+const texte = (champ: string, max = 120) => z.string({ error: `${champ} : champ obligatoire.` }).trim()
   .min(2, `${champ} : trop court.`).max(max, `${champ} : trop long.`);
 /** Accepte 6XXXXXXXX, 237…, 00237… ou +… ; renvoie toujours le format international. */
-export const telephone = z.string({ required_error: 'Téléphone : champ obligatoire.' }).transform((v, c) => {
+export const telephone = z.string({ error: 'Téléphone : champ obligatoire.' }).transform((v, c) => {
   let t = v.replace(/[\s.()-]/g, '').replace(/^00/, '+');
   if (/^[26]\d{8}$/.test(t)) t = '+237' + t;
   else if (/^237\d{9}$/.test(t)) t = '+' + t;
@@ -87,6 +87,6 @@ export const telephone = z.string({ required_error: 'Téléphone : champ obligat
   }
   return t;
 });
-export const motDePasse = z.string({ required_error: 'Mot de passe : champ obligatoire.' })
+export const motDePasse = z.string({ error: 'Mot de passe : champ obligatoire.' })
   .min(8, 'Le mot de passe doit contenir au moins 8 caractères.').max(200, 'Mot de passe trop long.');
 export { texte };
