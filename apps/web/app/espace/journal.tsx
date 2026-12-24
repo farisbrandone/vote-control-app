@@ -10,6 +10,7 @@ const ACTIONS: Record<string, string> = {
   resultat_envoye: 'a envoyé le résultat du bureau', resultat_corrige: 'a corrigé le résultat du bureau',
   incident_signale: 'a signalé un incident au bureau', dossier_prepare: 'a préparé le dossier de recours de',
   publication_ouverte: 'a publié les résultats du parti', publication_fermee: 'a retiré les résultats du parti de la page publique',
+  position_relevee: 'a relevé la position du bureau', bureau_ajoute: 'a ajouté le bureau provisoire',
   resultat_valide: 'a validé le PV du bureau', resultat_rejete: 'a rejeté le PV du bureau',
   lien_mot_de_passe: 'a créé un lien de mot de passe',
 };

@@ -147,7 +147,30 @@ def page(d):
         if len(nombres) >= 2 and all(n is not None for n in nombres[:2]): total = tuple(nombres[:2])
     return {'cle': (region, departement, commune), 'lignes': lignes, 'total': total, 'fichier': d['fichier']}
 
+def officielles():
+    """Fonction qui rattache (région, département, commune) lus à la commune officielle, ou None."""
+    from difflib import get_close_matches
+    sys.path.insert(0, str(Path(__file__).parent))
+    from extract_listes import norm
+    racine = Path(__file__).resolve().parent.parent
+    alias = json.load(open(Path(__file__).parent / 'alias_communes.json'))['communes']
+    off = defaultdict(dict)
+    for f in json.load(open(racine / 'raw/limites/cmr_admin3.geojson'))['features']:
+        q = f['properties']; off[norm(q['adm1_name']).replace(' ', '')][norm(q['adm3_name'])] = (q['adm1_name'], q['adm2_name'], q['adm3_name'])
+    def rattacher(region, departement, commune):
+        reg = norm(region).replace(' ', ''); reg = reg if reg in off else (get_close_matches(reg, off, 1, 0.7) or [None])[0]
+        if not reg: return None
+        c, d, cand = norm(commune), norm(departement), off[reg]
+        essais = [alias.get(f'{d}/{c}'), *(alias[k] for k in alias if k.endswith('/' + c)), c, re.sub(r'(?<=[A-Z])(III|II|IV|I|V)$', r' \1', c.replace(' ', '')).replace('1', ' I').strip()]
+        for e in essais:
+            if e and e in cand: return cand[e]
+        sans_esp = {k.replace(' ', ''): k for k in cand}
+        m = get_close_matches(c.replace(' ', ''), sans_esp, 1, 0.8)
+        return cand[sans_esp[m[0]]] if m else None
+    return rattacher
+
 def main(dossier, sortie, rapport):
+    rattacher = officielles()
     # Lexique : noms bien séparés du Centre, puis mots lus séparément par Tesseract sur toutes les pages.
     racine = Path(__file__).resolve().parent.parent
     for l in csv.DictReader(open(racine / 'out/bureaux_centre.csv')): apprendre(l['lieu'] + ' ' + l['ressorts'])
@@ -162,7 +185,8 @@ def main(dossier, sortie, rapport):
     for f in sorted(Path(dossier).glob('*.json')):
         p = page(json.load(open(f)))
         if not p: continue
-        c = communes[tuple(sans(x) for x in p['cle'])]; c['nom'] = p['cle']; c['fichiers'].append(p.get('fichier', f.name))
+        officiel = rattacher(*p['cle'])
+        c = communes[officiel or tuple(sans(x) for x in p['cle'])]; c['nom'] = officiel or p['cle']; c['officiel'] = bool(officiel); c['fichiers'].append(p.get('fichier', f.name))
         if p.get('total'): c['total'] = p['total']
         for l in p['lignes']:
             if l['pos'] is None: c['sans_pos'] += 1; continue
@@ -177,7 +201,7 @@ def main(dossier, sortie, rapport):
             attendu = c['total'][0] if c['total'] else None
             manquants = [i for i in range(1, (attendu or n) + 1) if i not in l]
             ok = c['total'] and not manquants and len(l) == c['total'][0] and somme == c['total'][1] and not c['sans_pos']
-            statut = 'complete' if ok else 'incomplete'
+            statut = ('complete' if ok else 'incomplete') if c['officiel'] else 'commune inconnue'
             bilan[statut] += 1
             wr.writerow([*c['nom'], statut, len(l), attendu or '', somme, c['total'][1] if c['total'] else '', ' '.join(map(str, manquants[:40])), len(c['fichiers'])])
             for p in sorted(l):

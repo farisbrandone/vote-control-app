@@ -264,3 +264,4 @@ progress { width: 130px; height: 8px; flex: none; appearance: none; border: 0; b
 .tuile-verre.c5:first-child { display: grid; align-content: center; }
 .vivant i { box-shadow: 0 0 10px var(--bon); }
 @media (max-width: 620px) { .barres { gap: 10px; } .barres li { grid-template-columns: 1fr auto; gap: 6px 12px; } .barres .piste { grid-column: 1 / -1; grid-row: 2; } .barres li > span:last-child { min-width: 0; } }
+.positionner { display: grid; gap: 6px; justify-items: start; margin: 4px 0 10px; } .positionner button { min-height: 40px; padding: 0 14px; border-radius: 999px; background: var(--relief); display: inline-flex; gap: 8px; align-items: center; font-size: 14.5px; } .positionner small { color: var(--doux); }

@@ -46,7 +46,7 @@ export default function Espace() {
           {o.cle === 'resultats' && <Resultats />}
           {o.cle === 'equipe' && <Equipe admin={m.role === 'admin'} sigle={m.sigle} />}
           {o.cle === 'couverture' && <Couverture racine={m.territoire ? { code: m.territoire, nom: m.perimetre! } : null} />}
-          {o.cle === 'bureaux' && <MesBureaux utilisateur={moi.utilisateurId} />}
+          {o.cle === 'bureaux' && <MesBureaux utilisateur={moi.utilisateurId} gerer={m.role !== 'controleur'} />}
           {o.cle === 'recours' && <Recours />}
           {o.cle === 'journal' && <Journal />}
         </>}

@@ -65,8 +65,8 @@ export class ReferentielController {
       `SELECT json_build_object('type', 'FeatureCollection', 'features', coalesce(json_agg(json_build_object(
                 'type', 'Feature', 'geometry', ST_AsGeoJSON(geom, 5)::json,
                 'properties', json_build_object('id', id, 'nom', nom, 'commune', commune, 'precision', precision,
-                                                'bureaux', bureaux, 'inscrits', inscrits))), '[]')) AS geojson
-       FROM (SELECT s.*, count(*) AS bureaux, sum(b.inscrits) AS inscrits
+                                                'bureaux', bureaux, 'inscrits', inscrits, 'provisoire', provisoire))), '[]')) AS geojson
+       FROM (SELECT s.*, count(*) AS bureaux, sum(b.inscrits) AS inscrits, bool_or(b.provisoire) AS provisoire
              FROM site_vote s JOIN bureau_vote b ON b.site_id = s.id GROUP BY s.id) x`,
     );
     return geojson;
@@ -76,7 +76,7 @@ export class ReferentielController {
   @Header('Cache-Control', CACHE)
   bureaux(@Param('id', ParseIntPipe) id: number) {
     return this.db.query(
-      'SELECT code, numero, lettre, ressorts, inscrits FROM bureau_vote WHERE site_id = $1 ORDER BY numero', [id]);
+      'SELECT code, numero, lettre, ressorts, inscrits, provisoire FROM bureau_vote WHERE site_id = $1 ORDER BY numero', [id]);
   }
 
   /** Recherche par nom de site, de village/quartier rattaché ou de commune. */

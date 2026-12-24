@@ -12,11 +12,12 @@ import { RecoursController } from './recours.controller';
 import { ReferentielController } from './referentiel.controller';
 import { SaisieController } from './saisie.controller';
 import { Stockage } from './stockage';
+import { TerrainController } from './terrain.controller';
 import { TotauxController } from './totaux.controller';
 import { VerificationController } from './verification.controller';
 
 @Module({
-  controllers: [ReferentielController, ComptesController, PlateformeController, PartiController, SaisieController, TotauxController, VerificationController, IncidentsController, RecoursController, PublicController],
+  controllers: [ReferentielController, ComptesController, PlateformeController, PartiController, SaisieController, TotauxController, VerificationController, IncidentsController, RecoursController, PublicController, TerrainController],
   providers: [Db, Stockage, Flux, ComptesController, TotauxController, { provide: APP_GUARD, useClass: Garde }],
 })
 export class AppModule {}

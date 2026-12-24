@@ -3,9 +3,12 @@
 set -euo pipefail
 cd "$(dirname "$0")/../raw"
 tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
+# Limites : déjà présentes, ou à télécharger (si le lien a changé, chercher « cod-ab-cmr » sur data.humdata.org).
+if [ ! -f limites/cmr_admin3.geojson ]; then
 curl -fsSL "https://data.humdata.org/dataset/b13f08ef-92ee-4446-9b0a-e219f5c25415/resource/5de9b255-2314-46b5-848e-baa8ad921af6/download/cmr_admin_boundaries.geojson.zip" -o "$tmp/b.zip"
 mkdir -p limites
 unzip -qo "$tmp/b.zip" cmr_admin1.geojson cmr_admin2.geojson cmr_admin3.geojson -d limites
+fi
 curl -fsSL https://download.geonames.org/export/dump/CM.zip -o "$tmp/cm.zip"
 unzip -qo "$tmp/cm.zip" CM.txt -d "$tmp" && mv "$tmp/CM.txt" geonames_CM.txt
 # Lieux OpenStreetMap du pays, par tuiles pour ménager le serveur public.

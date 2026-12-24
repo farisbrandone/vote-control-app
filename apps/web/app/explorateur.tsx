@@ -14,7 +14,7 @@ const CAMEROUN: LngLatBoundsLike = [[8.3, 1.6], [16.3, 13.1]];
 type Theme = keyof typeof FONDS;
 type Territoire = { code: string; nom: string; niveau: number; box: string; sites: number; bureaux: number; inscrits: number; aConfirmer: number };
 type Site = { id: number; nom: string; commune: string; precision: string; bureaux: number; inscrits: number; lon: number; lat: number };
-type Bureau = { code: string; numero: number; lettre: string; ressorts: string[]; inscrits: number };
+type Bureau = { code: string; numero: number; lettre: string; ressorts: string[]; inscrits: number; provisoire?: boolean };
 type Trouve = { id: number; nom: string; commune: string; precision: string };
 type Geo = GeoJSON.FeatureCollection<GeoJSON.Point, Omit<Site, 'lon' | 'lat'>>;
 
@@ -221,7 +221,7 @@ export default function Explorateur() {
             <li className="note"><b>{site.nom}</b><br />
               <span className={site.precision === 'commune' ? 'doute' : ''}>{PRECISION[site.precision]}</span></li>
             {bureaux?.map((b) => (
-              <li className="bureau" key={b.code}><div><b>Bureau {b.lettre}</b><span>{n(b.inscrits)} inscrits</span></div>
+              <li className="bureau" key={b.code}><div><b>Bureau {b.lettre}{b.provisoire && ' · provisoire'}</b><span>{n(b.inscrits)} inscrits</span></div>
                 <p>{b.ressorts.join(', ')}</p><p>Code {b.code}</p></li>
             )) ?? <li className="note">Chargement…</li>}
           </>) : courant?.niveau === 3 ? sites.map((s) => (

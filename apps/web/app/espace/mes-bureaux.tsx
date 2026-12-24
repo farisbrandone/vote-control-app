@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react';
 import { api, ErreurApi } from '../api';
 import { apiGardee, file, useFile } from '../hors-ligne';
 import { ouvert, Paquet } from '../saisie/types';
+import { AjouterBureau, Positionner } from './terrain';
 
 type Bureau = { code: string; nom: string; lettre: string; inscrits: number; ressorts: string[]; commune: string; saisis: string[]; rejetes?: string[] };
 export type Scrutin = { id: string; nom: string; essai: boolean; ouvert: boolean; ouvre: string; ferme: string };
@@ -26,7 +27,7 @@ export function ChoixScrutin({ choisi, choisir }: { choisi: Scrutin | null; choi
   </>;
 }
 
-export function MesBureaux({ utilisateur }: { utilisateur: number }) {
+export function MesBureaux({ utilisateur, gerer }: { utilisateur: number; gerer?: boolean }) {
   const [s, setS] = useState<Scrutin | null>(null);
   const [q, setQ] = useState('');
   const [l, setL] = useState<Bureau[] | null>(null);
@@ -74,6 +75,7 @@ export function MesBureaux({ utilisateur }: { utilisateur: number }) {
         : pret === 'limite' ? 'Plus de 500 bureaux : seuls ceux que vous ouvrez avec du réseau sont utilisables hors ligne.'
           : `Prêt hors ligne : ${pret.n} ${pret.n > 1 ? 'bureaux enregistrés' : 'bureau enregistré'} le ${new Date(pret.le).toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' })}.`}</p>
       <ChoixScrutin choisi={s} choisir={setS} />
+      {gerer && <AjouterBureau />}
       {s && !s.ouvert && <p className="encart">La saisie ouvrira le {new Date(s.ouvre).toLocaleString('fr-FR', { dateStyle: 'long', timeStyle: 'short' })}. Entraînez-vous avec un essai.</p>}
       {(q || (l?.length ?? 0) > 5) && <input className="recherche" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Nom du site de vote" aria-label="Filtrer les bureaux" />}
       {erreur && <p className="erreur" role="alert">{erreur}</p>}
@@ -84,6 +86,7 @@ export function MesBureaux({ utilisateur }: { utilisateur: number }) {
           const fait = s && b.saisis.includes(s.id), refaire = !!s && !!b.rejetes?.includes(s.id);
           return <li key={b.code} className="carte"><div className="haut"><b>{b.nom}, bureau {b.lettre}</b><span>{b.inscrits} inscrits</span></div>
             <p className="doux">{b.commune} · {b.code}<br />{b.ressorts.join(', ')}</p>
+            <Positionner code={b.code} />
             {s && <p className="lien-incident"><Link href={`/incident?scrutin=${s.id}&bureau=${b.code}`}>Signaler un incident</Link></p>}
             {s && (s.ouvert || fait) && <div className="actions"><Link className={(fait && !refaire) || attend ? 'bouton' : 'principal'} href={`/saisie?scrutin=${s.id}&bureau=${b.code}`}>{attend ? "Voir l'envoi" : refaire ? 'Reprendre ce PV' : fait ? 'Voir ou corriger' : 'Saisir les résultats'}</Link>
               {attend ? <span className="etat en_attente">En attente</span> : refaire ? <span className="etat refuse">Rejeté, à refaire</span> : fait && <span className="etat actif">Envoyé</span>}</div>}</li>;
