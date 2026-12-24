@@ -1,0 +1,122 @@
+#!/usr/bin/env python3
+"""Assemble les pages lues par ocr_pages.py en une liste de bureaux, validée commune par commune.
+
+Usage : assembler_ocr.py DOSSIER_OCR sortie.csv rapport.csv
+Une commune est « complete » si ses positions vont de 1 à N sans trou et si ses totaux imprimés (bureaux et électeurs)
+correspondent. Sinon elle est « incomplete » : page manquante ou chiffre mal lu, à vérifier sur les images.
+"""
+import csv, json, re, sys, unicodedata
+from collections import defaultdict
+from pathlib import Path
+
+def sans(s): return re.sub(r'[^A-Z0-9]', '', unicodedata.normalize('NFKD', s).encode('ascii', 'ignore').decode().upper().replace('|', 'I'))
+def chiffre(s):
+    s = s.replace('O', '0').replace('o', '0').replace('l', '1').replace('I', '1').replace('|', '1').replace(' ', '').replace('\u202f', '')
+    return int(s) if re.fullmatch(r'\d{1,6}', s) else None
+
+def espacer(b, mots):
+    """Texte de RapidOCR, avec les espaces retrouvés grâce aux mots de Tesseract situés dans la même boîte."""
+    x0, y0, x1, y1, txt = b[:5]
+    dedans = [m for m in mots if x0 - 6 <= (m[0] + m[2]) / 2 <= x1 + 6 and y0 - 6 <= (m[1] + m[3]) / 2 <= y1 + 6]
+    dedans.sort(key=lambda m: m[0])
+    joint = ' '.join(m[4] for m in dedans)
+    if dedans and sans(joint) == sans(txt): return joint.replace('|', 'I')
+    # Sinon : insérer les espaces de Tesseract dans le texte de RapidOCR, mot par mot quand les lettres concordent.
+    s, sortie = txt, []
+    for m in dedans:
+        k = sans(m[4])
+        if k and sans(s).startswith(k):
+            n, i = 0, 0
+            while i < len(s) and n < len(k):
+                if sans(s[i]): n += 1
+                i += 1
+            sortie.append(s[:i]); s = s[i:]
+        else: return txt
+    return ' '.join(sortie + ([s] if s else [])).strip()
+
+def page(d):
+    r, mots = d['rapide'], d['tesseract']
+    texte = ' '.join(b[4] for b in r)
+    trouve = lambda motif: next((b for b in r if re.search(motif, b[4])), None)
+    reg, dep, com = trouve(r'^REGION\s*:'), trouve(r'^DEPARTEMENT\s*:'), trouve(r'COMMUNE\s*:')
+    if not (reg and com): return None
+    region = re.sub(r'^REGION\s*:\s*', '', reg[4]).strip()
+    departement = re.sub(r'^DEPARTEMENT\s*:\s*', '', dep[4]).strip() if dep else ''
+    if dep and not departement:
+        voisin = [b for b in r if abs(b[1] - dep[1]) < 8 and dep[2] < b[0] < com[0]]
+        departement = ' '.join(b[4] for b in sorted(voisin))
+    commune = re.sub(r'^.*COMMUNE\s*:\s*', '', com[4]).strip()
+    if not commune:
+        voisin = [b for b in r if abs(b[1] - com[1]) < 8 and b[0] > com[2]]
+        commune = ' '.join(b[4] for b in sorted(voisin))
+    entete = [trouve(m) for m in (r'^Pos', r'^Bureau', r'Ressorts|LOCATION', r'^Effectif')]
+    if not all(entete[1:]): return {'cle': (region, departement, commune), 'lignes': [], 'total': None, 'erreur': 'entête de tableau illisible'}
+    xb, xr, xe = entete[1][0], entete[2][0], entete[3][0]
+    ybas = max(e[3] for e in entete if e) + 6
+    corps = [b for b in r if b[1] > ybas and not re.search(r'Polling|Count|Station|Village/Quartier|STRUCTURE', b[4])]
+    pied = next((b for b in corps if re.search(r'Total', b[4])), None)
+    yfin = pied[1] - 4 if pied else 10**6
+    corps = [b for b in corps if b[1] < yfin and not re.search(r'^Page\b', b[4])]
+    # Ancres : effectifs dans la dernière colonne.
+    ancres = sorted([b for b in corps if b[0] >= xe - 25 and chiffre(b[4]) is not None], key=lambda b: b[1])
+    lignes = []
+    for i, a in enumerate(ancres):
+        haut, bas = a[1] - 6, (ancres[i + 1][1] - 6 if i + 1 < len(ancres) else yfin)
+        dans = [b for b in corps if haut <= (b[1] + b[3]) / 2 < bas and b is not a]
+        pos, nom, ress = None, [], []
+        for b in sorted(dans, key=lambda b: (b[1], b[0])):
+            t = b[4]
+            if b[0] < xb - 4:
+                m = re.match(r'^\s*(\d{1,4})\s*\|?\s*(.*)$', t)
+                if m: pos = pos or int(m[1]); t = m[2]
+                if not t: continue
+                b = [xb, b[1], b[2], b[3], t]
+            if b[0] < xr - 8: nom.append(espacer(b, d['tesseract']) if b[4] == t else t)
+            elif b[0] < xe - 25: ress.append(espacer(b, d['tesseract']))
+        lignes.append({'pos': pos, 'nom': re.sub(r'\s+', ' ', ' '.join(nom)).strip(), 'ressorts': ress, 'inscrits': chiffre(a[4])})
+    # Numéros illisibles (souvent les nombres d'un chiffre) : les lignes d'une page se suivent, on les déduit des voisines.
+    for _ in range(2):
+        for i, l in enumerate(lignes):
+            if l['pos'] is not None: continue
+            av = lignes[i - 1]['pos'] if i else None
+            ap = lignes[i + 1]['pos'] if i + 1 < len(lignes) else None
+            if av is not None and (ap is None or ap == av + 2): l['pos'] = av + 1; l['deduit'] = True
+            elif ap is not None and ap > 1 and av is None: l['pos'] = ap - 1; l['deduit'] = True
+    # Une suite qui recule trahit une mauvaise lecture : on n'invente rien, la ligne reste sans numéro.
+    for i in range(1, len(lignes)):
+        if lignes[i]['pos'] is not None and lignes[i - 1]['pos'] is not None and lignes[i]['pos'] <= lignes[i - 1]['pos']: lignes[i]['pos'] = None
+    total = None
+    if pied:
+        nombres = [chiffre(x) for x in re.findall(r':\s*([\d\s]{1,8}\d)', ' '.join(b[4] for b in r if b[1] >= pied[1] - 4))]
+        if len(nombres) >= 2 and all(n is not None for n in nombres[:2]): total = tuple(nombres[:2])
+    return {'cle': (region, departement, commune), 'lignes': lignes, 'total': total, 'fichier': d['fichier']}
+
+def main(dossier, sortie, rapport):
+    communes = defaultdict(lambda: {'lignes': {}, 'total': None, 'fichiers': [], 'sans_pos': 0})
+    for f in sorted(Path(dossier).glob('*.json')):
+        p = page(json.load(open(f)))
+        if not p: continue
+        c = communes[tuple(sans(x) for x in p['cle'])]; c['nom'] = p['cle']; c['fichiers'].append(p.get('fichier', f.name))
+        if p.get('total'): c['total'] = p['total']
+        for l in p['lignes']:
+            if l['pos'] is None: c['sans_pos'] += 1; continue
+            c['lignes'].setdefault(l['pos'], l)
+    with open(sortie, 'w', newline='') as fs, open(rapport, 'w', newline='') as fr:
+        ws, wr = csv.writer(fs), csv.writer(fr)
+        ws.writerow(['region', 'departement', 'commune', 'position', 'lieu', 'bureau', 'ressorts', 'inscrits'])
+        wr.writerow(['region', 'departement', 'commune', 'statut', 'bureaux_lus', 'bureaux_imprimes', 'inscrits_lus', 'inscrits_imprimes', 'positions_manquantes', 'pages'])
+        bilan = defaultdict(int)
+        for k, c in sorted(communes.items()):
+            l = c['lignes']; n = max(l) if l else 0; somme = sum(x['inscrits'] or 0 for x in l.values())
+            attendu = c['total'][0] if c['total'] else None
+            manquants = [i for i in range(1, (attendu or n) + 1) if i not in l]
+            ok = c['total'] and not manquants and len(l) == c['total'][0] and somme == c['total'][1] and not c['sans_pos']
+            statut = 'complete' if ok else 'incomplete'
+            bilan[statut] += 1
+            wr.writerow([*c['nom'], statut, len(l), attendu or '', somme, c['total'][1] if c['total'] else '', ' '.join(map(str, manquants[:40])), len(c['fichiers'])])
+            for p in sorted(l):
+                x = l[p]; m = re.match(r'(.*?)\s*/\s*([A-Z]{1,2}\d?)$', x['nom'])
+                ws.writerow([*c['nom'], p, *(m.groups() if m else (x['nom'], '')), ' | '.join(x['ressorts']), x['inscrits']])
+        print(dict(bilan), sum(len(c['lignes']) for c in communes.values()), 'bureaux lus')
+
+if __name__ == '__main__': main(*sys.argv[1:4])
