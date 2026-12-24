@@ -7,7 +7,7 @@ import { couleur, nb, pc, somme, Totaux, useLargeur } from './outils';
 export function Courbe({ evolution, listes }: { evolution: Totaux['evolution']; listes: string[] }) {
   const [ref, l] = useLargeur();
   const [i, setI] = useState<number | null>(null);
-  const H = 240, g = 40, d = 84, h = 12, b = 28;
+  const H = 270, g = 40, d = 84, h = 12, b = 28;
   const pts = evolution.map((e) => ({ ...e, s: somme(e.voix) })).filter((e) => e.s);
   const part = (e: (typeof pts)[number], k: string) => (e.voix[k] ?? 0) / e.s * 100;
   const max = Math.min(100, Math.ceil(Math.max(10, ...pts.flatMap((e) => listes.map((k) => part(e, k)))) / 10) * 10);
@@ -27,7 +27,10 @@ export function Courbe({ evolution, listes }: { evolution: Totaux['evolution']; 
         {[0, max / 2, max].map((v) => <g key={v}><line x1={g} x2={l - d} y1={Y(v)} y2={Y(v)} className="grille" /><text x={g - 8} y={Y(v)} dy=".35em" textAnchor="end" className="axe">{v} %</text></g>)}
         <text x={g} y={H - 8} className="axe">{nb(n0)} bureaux</text><text x={l - d} y={H - 8} textAnchor="end" className="axe">{nb(n1)}</text>
         {vu && <line x1={X(vu.recus)} x2={X(vu.recus)} y1={h} y2={H - b} className="repere" />}
-        {listes.map((k) => <path key={k} d={pts.map((p, j) => `${j ? 'L' : 'M'}${X(p.recus).toFixed(1)},${Y(part(p, k)).toFixed(1)}`).join('')} fill="none" style={{ stroke: couleur(k) }} strokeWidth={2} strokeLinejoin="round" />)}
+        {/* Voile sous la liste de tête seulement : il attire l'œil sans brouiller les autres. */}
+        <defs><linearGradient id="voile-courbe" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={couleur(listes[0])} stopOpacity=".3" /><stop offset="1" stopColor={couleur(listes[0])} stopOpacity="0" /></linearGradient></defs>
+        <path fill="url(#voile-courbe)" d={pts.map((p, j) => `${j ? 'L' : 'M'}${X(p.recus).toFixed(1)},${Y(part(p, listes[0])).toFixed(1)}`).join('') + `L${X(n1)},${Y(0)}L${X(n0)},${Y(0)}Z`} />
+        {listes.map((k) => <path key={k} d={pts.map((p, j) => `${j ? 'L' : 'M'}${X(p.recus).toFixed(1)},${Y(part(p, k)).toFixed(1)}`).join('')} fill="none" style={{ stroke: couleur(k) }} strokeWidth={2.5} strokeLinejoin="round" />)}
         {fins.map((f) => <g key={f.k}><circle cx={X(n1)} cy={Y(part(pts.at(-1)!, f.k))} r={4} style={{ fill: couleur(f.k), stroke: 'var(--carte)' }} strokeWidth={2} /><text x={l - d + 10} y={f.y} dy=".35em" className="fin">{f.k}</text></g>)}
       </svg>}
       {vu && <div className="bulle" style={{ top: 0, left: `clamp(0px, ${X(vu.recus) + (X(vu.recus) > l / 2 ? -200 : 12)}px, calc(100% - 190px))` }}>

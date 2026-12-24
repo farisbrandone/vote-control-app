@@ -11,3 +11,5 @@ deploy/.env*
 deploy/sauvegardes/
 data/photos-demo/
 .next-demo/
+data/ocr/
+autres-bureaux-de-vote/

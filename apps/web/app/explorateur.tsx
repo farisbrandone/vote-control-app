@@ -2,7 +2,9 @@
 
 import 'maplibre-gl/dist/maplibre-gl.css';
 import { GeoJSONSource, LngLatBoundsLike, Map as Carte, NavigationControl } from 'maplibre-gl';
+import { BarChart3, UserRound } from 'lucide-react';
 import Link from 'next/link';
+import { IconeTheme, useTheme } from './theme';
 import { useEffect, useRef, useState } from 'react';
 
 const API = '/api';
@@ -41,7 +43,7 @@ export default function Explorateur() {
   const selection = useRef('');
   const choisir = useRef<(id: number) => void>(() => {});
 
-  const [theme, setTheme] = useState<Theme>('sombre');
+  const { theme, basculer: changerTheme } = useTheme();
   const [fil, setFil] = useState<Territoire[]>([]);
   const [enfants, setEnfants] = useState<Territoire[]>([]);
   const [sites, setSites] = useState<Site[]>([]);
@@ -104,7 +106,7 @@ export default function Explorateur() {
 
   // Carte : créée une seule fois.
   useEffect(() => {
-    const m = new Carte({ container: cadre.current!, style: FONDS.sombre, bounds: CAMEROUN, attributionControl: { compact: true } });
+    const m = new Carte({ container: cadre.current!, style: FONDS[document.documentElement.dataset.theme === 'clair' ? 'clair' : 'sombre'], bounds: CAMEROUN, attributionControl: { compact: true } });
     carte.current = m;
     m.addControl(new NavigationControl({ showCompass: false }), 'top-right');
     Promise.all([lire<Geo>('/sites'), lire<object>('/limites?niveau=2'), lire<object>('/limites?niveau=3')])
@@ -174,9 +176,7 @@ export default function Explorateur() {
   };
 
   function basculer() {
-    const t: Theme = theme === 'sombre' ? 'clair' : 'sombre';
-    setTheme(t);
-    document.documentElement.dataset.theme = t;
+    const t = changerTheme();
     carte.current?.setStyle(FONDS[t], { diff: false });
   }
 
@@ -189,11 +189,11 @@ export default function Explorateur() {
       <section className="panneau" aria-label="Bureaux de vote">
         <div className="tete">
           <div className="titre">
-            <h1>Bureaux de vote</h1>
+            <h1>Bureaux<br />de vote</h1>
             <div className="liens-tete">
-              <Link href="/resultats">Résultats</Link>
-              <Link href="/espace">Espace parti</Link>
-              <button className="icone" onClick={basculer}>{theme === 'sombre' ? 'Thème clair' : 'Thème sombre'}</button>
+              <Link href="/resultats"><BarChart3 className="ic" aria-hidden />Résultats</Link>
+              <Link href="/espace" aria-label="Espace parti" className="icone"><UserRound className="ic" aria-hidden /></Link>
+              <button className="icone" onClick={basculer} aria-label={theme === 'sombre' ? 'Thème clair' : 'Thème sombre'}><IconeTheme theme={theme} /></button>
             </div>
           </div>
           <input className="recherche" type="search" value={q} onChange={(e) => setQ(e.target.value)}

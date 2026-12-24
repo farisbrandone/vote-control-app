@@ -1,10 +1,13 @@
 'use client';
 
 import Link from 'next/link';
+import { LogOut, MapPinned } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { FormEvent, InputHTMLAttributes, ReactNode, useEffect, useId, useState } from 'react';
 import { api, ErreurApi, Moi } from './api';
-import { apiGardee, Envoi, file, oublier } from './hors-ligne';
+import { Marque, useSortie } from './coque';
+import { apiGardee, oublier } from './hors-ligne';
+import { IconeTheme, useTheme } from './theme';
 
 export function Champ({ label, aide, ...p }: { label: string; aide?: string } & InputHTMLAttributes<HTMLInputElement>) {
   const id = useId();
@@ -36,13 +39,16 @@ export function Formulaire({ bouton, action, children }: { bouton: string; actio
   );
 }
 
+/** Pages de compte : une plaque de verre centrée dans la lumière. */
 export function PageSimple({ titre, intro, children }: { titre: string; intro?: ReactNode; children?: ReactNode }) {
   return (
-    <main className="simple">
-      <Link href="/" className="retour">Carte des bureaux</Link>
-      <h1>{titre}</h1>
-      {intro && <p className="intro">{intro}</p>}
-      {children}
+    <main className="porte">
+      <div className="verre">
+        <div className="barre"><Marque /><Link href="/" className="retour">Carte</Link></div>
+        <h1>{titre}</h1>
+        {intro && <p className="intro">{intro}</p>}
+        {children}
+      </div>
     </main>
   );
 }
@@ -69,18 +75,12 @@ export function useMoi() {
 }
 
 export function Entete({ titre, detail }: { titre: string; detail: string }) {
-  const routeur = useRouter();
-  async function sortir() {
-    const n = (await file().tous<Envoi>('file').catch(() => [])).length;
-    if (n && !confirm(`${n} résultat(s) ne sont pas encore envoyés.\n\nIls resteront sur ce téléphone et partiront à votre prochaine connexion. Se déconnecter ?`)) return;
-    try { await api('/deconnexion', 'POST'); } catch (e) { if ((e as ErreurApi).statut !== 401) { alert((e as Error).message); return; } }
-    await oublier();
-    routeur.replace('/connexion');
-  }
+  const sortir = useSortie();
+  const { theme, basculer } = useTheme();
   return (
-    <header className="entete">
-      <div><h1>{titre}</h1><span>{detail}</span></div>
-      <nav><Link href="/">Carte</Link><Link href="/compte">Mot de passe</Link><button onClick={sortir}>Se déconnecter</button></nav>
+    <header className="entete verre">
+      <div className="identite"><Marque /><div><b>{titre}</b><small>{detail}</small></div></div>
+      <nav><Link href="/"><MapPinned className="ic" aria-hidden />Carte</Link><button onClick={basculer} aria-label="Changer de thème"><IconeTheme theme={theme} /></button><button onClick={sortir}><LogOut className="ic" aria-hidden />Sortir</button></nav>
     </header>
   );
 }

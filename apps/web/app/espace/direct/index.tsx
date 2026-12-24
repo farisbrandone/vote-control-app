@@ -1,12 +1,14 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { Download } from 'lucide-react';
+import { CSSProperties, ReactNode, useCallback, useEffect, useRef, useState } from 'react';
 import { api, celluleCsv, telechargerCsv } from '../../api';
 import { useFlux } from '../../flux';
 import { ChoixScrutin, Scrutin } from '../mes-bureaux';
 import { Carte } from './carte';
 import { Courbe } from './courbe';
-import { classer, Enfant, enTete, nb, pc, Sieges, somme, Totaux } from './outils';
+import { Compteur, dixieme, entier, Hemicycle, Jauge } from './visuels';
+import { classer, couleur, Enfant, enTete, nb, pc, Sieges, somme, Totaux } from './outils';
 
 export type Lieu = { code: string; nom: string; niveau: number };
 const METHODES: Record<string, string> = {
@@ -15,7 +17,7 @@ const METHODES: Record<string, string> = {
 };
 
 /** `publique` : page ouverte à tous, avec un scrutin et une source imposés ; ni sièges, ni alertes, ni liens vers les PV. */
-export function Direct({ racine, sigle, publique }: { racine: Lieu | null; sigle: string; publique?: { scrutin: Scrutin; source: string; mention: string; chemin: Lieu[]; auChangement: (c: Lieu[]) => void } }) {
+export function Direct({ racine, sigle, publique, pied }: { racine: Lieu | null; sigle: string; pied?: ReactNode; publique?: { scrutin: Scrutin; source: string; mention: string; chemin: Lieu[]; auChangement: (c: Lieu[]) => void } }) {
   const depart: Lieu = racine ?? { code: '', nom: 'Cameroun', niveau: 0 };
   const [s, setS] = useState<Scrutin | null>(publique?.scrutin ?? null);
   const [fil, setFil] = useState<Lieu[]>([depart, ...(publique?.chemin ?? [])]);
@@ -54,51 +56,67 @@ export function Direct({ racine, sigle, publique }: { racine: Lieu | null; sigle
     telechargerCsv(`${s!.id}-${ici.nom}.csv`, l.map((r) => r.map((v) => (typeof v === 'number' ? v : celluleCsv(v)))));
   }
 
+  const avance = t ? t.total.recus / Math.max(1, t.total.bureaux) * 100 : 0;
   return (
     <section className="direct">
-      {!publique && <ChoixScrutin choisi={s} choisir={setS} />}
+      <div className="titre-page"><div><h1>{ici.nom}</h1><p className="vivant" role="status"><i aria-hidden />{maj ? `En direct, à jour à ${maj.toLocaleTimeString('fr-FR')}` : 'Connexion au direct…'}</p></div>
+        {!publique && <ChoixScrutin choisi={s} choisir={setS} />}</div>
       <div className="barre">
-        <nav className="fil" aria-label="Territoire affiché">{fil.map((x, i) => <span key={x.code}>{i > 0 && '›'}{i < fil.length - 1 ? <button onClick={() => setFil(fil.slice(0, i + 1))}>{x.nom}</button> : <b>{x.nom}</b>}</span>)}</nav>
+        {fil.length > 1 ? <nav className="fil" aria-label="Territoire affiché">{fil.map((x, i) => <span key={x.code}>{i > 0 && '›'}{i < fil.length - 1 ? <button onClick={() => setFil(fil.slice(0, i + 1))}>{x.nom}</button> : <b>{x.nom}</b>}</span>)}</nav> : <span />}
         {!publique && <select aria-label="PV pris en compte" value={filtre} onChange={(e) => setFiltre(e.target.value)}><option value="tous">Tous les PV reçus</option><option value="coherents">Sans les PV incohérents</option><option value="valides">PV validés seulement</option></select>}
       </div>
       {s?.essai && <p className="encart essai"><b>Essai.</b> Ces chiffres sont fictifs.</p>}
       {erreur && <p className="erreur" role="alert">{erreur}</p>}
       {!t && !erreur && <p className="note">Chargement…</p>}
       {t && <div className={t.cle === cle ? '' : 'perime'} aria-busy={t.cle !== cle}>
-        <div className={`chiffres ${publique ? '' : 'quatre'}`}>
-          <div><strong>{pc(t.total.recus, t.total.bureaux)}</strong><span>{nb(t.total.recus)} {t.total.recus > 1 ? 'bureaux' : 'bureau'} sur {nb(t.total.bureaux)}</span></div>
-          <div><strong>{pc(t.total.votants, t.total.inscrits)}</strong><span>participation dans ces bureaux</span></div>
-          <div><strong>{nb(t.total.exprimes)}</strong><span>suffrages exprimés</span></div>
-          {!publique && <div><strong>{pc(t.total.valides, t.total.recus)}</strong><span>des PV validés{t.total.aVerifier > 0 && `, ${nb(t.total.aVerifier)} incohérents`}</span></div>}
-        </div>
-        <p className="doux">{publique ? publique.mention : "Résultats non officiels, saisis par votre parti d'après les PV. Les PV rejetés ne comptent pas."}{t.total.recus < t.total.bureaux && t.total.recus > 0 && " L'ordre d'arrivée des bureaux influence ces chiffres : ce n'est pas une projection."}{maj && ` Mis à jour à ${maj.toLocaleTimeString('fr-FR')}.`}</p>
-        {!t.total.recus ? <p className="note">Aucun résultat reçu ici pour le moment.</p> : <>
-          <h2>Voix par liste</h2>
-          <Barres l={rang.slice(0, 10)} max={rang[0]?.[1] ?? 0} total={total} choisie={choisie} />
-          {rang.length > 10 && <details><summary>{rang.length - 10} autres listes, {pc(rang.slice(10).reduce((x, [, n]) => x + n, 0), total)} des voix</summary><Barres l={rang.slice(10)} max={rang[0][1]} total={total} choisie={choisie} /></details>}
-          {presentes.length > rang.length && <p className="doux">Sans aucune voix : {presentes.filter((p) => !t.total.voix[p]).join(', ')}.</p>}
-          {ici.niveau < 3 && t.sieges?.length !== 1 && <p className="doux">Une liste absente d&apos;une circonscription n&apos;y a pas de voix : les scores cumulés ne se comparent pas directement.</p>}
-          {!publique && t.sieges.length > 0 && <SiegesVue l={t.sieges} />}
-          {carte && <>
-            <div className="barre"><h2>Carte</h2><div className="choix" role="group" aria-label="Type de carte">
-              <button aria-pressed={mode === 'tete'} onClick={() => setMode('tete')}>Liste en tête</button><button aria-pressed={mode === 'score'} onClick={() => setMode('score')}>Score d&apos;une liste</button>
-              {mode === 'score' && <select aria-label="Liste" value={choisie} onChange={(e) => setListe(e.target.value)}>{presentes.map((p) => <option key={p}>{p}</option>)}</select>}</div></div>
-            <Carte enfants={t.enfants} mode={mode} liste={choisie} ouvrir={ouvrir} />
+        <div className="mosaique">
+          <div className="tuile-verre c5"><div className="jauge"><Jauge part={avance} />
+            <dl><div><dt>Bureaux reçus</dt><dd><Compteur v={t.total.recus} format={entier} /> <small className="doux">sur {nb(t.total.bureaux)}</small></dd></div>
+              <div><dt>Participation</dt><dd>{t.total.inscrits ? <><Compteur v={t.total.votants / t.total.inscrits * 100} format={dixieme} /> %</> : '–'}</dd></div>
+              <div><dt>Suffrages exprimés</dt><dd><Compteur v={t.total.exprimes} format={entier} /></dd></div>
+              {!publique && <div><dt>PV validés</dt><dd>{pc(t.total.valides, t.total.recus)}{t.total.aVerifier > 0 && <small className="doute"> {nb(t.total.aVerifier)} incohérents</small>}</dd></div>}</dl></div></div>
+          <div className="tuile-verre c7"><h2>Voix par liste</h2>
+            {!t.total.recus ? <p className="note">Aucun résultat reçu ici pour le moment.</p> : <>
+              <div className="chef-de-file"><b>{rang[0][0]}</b><strong><Compteur v={rang[0][1] / total * 100} format={dixieme} /> %</strong>{rang[1] && <span>{nb(rang[0][1] - rang[1][1])} voix devant {rang[1][0]}</span>}</div>
+              <Barres l={rang.slice(0, 6)} max={rang[0][1]} total={total} choisie={choisie} />
+              {rang.length > 6 && <details><summary>{rang.length - 6} {rang.length > 7 ? 'autres listes' : 'autre liste'}, {pc(rang.slice(6).reduce((x, [, n]) => x + n, 0), total)} des voix</summary><Barres l={rang.slice(6)} max={rang[0][1]} total={total} choisie={choisie} /></details>}
+              {presentes.length > rang.length && <p className="doux">Sans aucune voix : {presentes.filter((p) => !t.total.voix[p]).join(', ')}.</p>}</>}
+          </div>
+          {t.total.recus > 0 && <>
+            {carte && <div className={`tuile-verre ${t.sieges?.length ? 'c7' : 'c12'}`}>
+              <div className="barre"><h2>Carte</h2><div className="choix" role="group" aria-label="Type de carte">
+                <button aria-pressed={mode === 'tete'} onClick={() => setMode('tete')}>Liste en tête</button><button aria-pressed={mode === 'score'} onClick={() => setMode('score')}>Score d&apos;une liste</button></div>
+                {mode === 'score' && <select aria-label="Liste" value={choisie} onChange={(e) => setListe(e.target.value)}>{presentes.map((p) => <option key={p}>{p}</option>)}</select>}</div>
+              <Carte enfants={t.enfants} mode={mode} liste={choisie} ouvrir={ouvrir} /></div>}
+            {!publique && t.sieges.length > 0 && <div className={`tuile-verre ${carte ? 'c5' : 'c12'}`}><SiegesVue l={t.sieges} /></div>}
+            {t.evolution.length > 1 && <div className={`tuile-verre ${publique ? 'c12' : 'c7'}`}><h2>Évolution au fil des bureaux reçus</h2><Courbe evolution={t.evolution} listes={rang.slice(0, 4).map(([k]) => k)} /></div>}
+            {!publique && <div className={`tuile-verre ${t.evolution.length > 1 ? 'c5' : 'c12'}`}><h2>Derniers PV arrivés</h2><Arrivees scrutin={s!.id} signal={maj} /></div>}
+            <div className="tuile-verre c12"><div className="barre"><h2>Détail par {['région', 'département', 'commune', 'bureau'][t.enfants[0]?.niveau - 1]}</h2><div className="actions"><button onClick={exporter}><Download className="ic" aria-hidden />CSV</button></div></div>
+              <div className="defile"><table className="detail"><thead><tr><th scope="col">{['Région', 'Département', 'Commune', 'Bureau'][t.enfants[0]?.niveau - 1]}</th><th scope="col">Reçus</th><th scope="col">En tête</th><th scope="col">{choisie}</th><th scope="col">Participation</th></tr></thead>
+                <tbody>{[...t.enfants].sort((a, z) => z.recus - a.recus).slice(0, 400).map((e) => { const x = somme(e.voix), q = enTete(e.voix); return <tr key={e.code} className={e.recus ? '' : 'vide'}>
+                  <th scope="row">{e.niveau === 4 ? (publique ? <a href={`/resultats/bureau?scrutin=${s!.id}&code=${e.code}`}>{e.nom}</a> : e.recus ? <a href={`/saisie?scrutin=${s!.id}&bureau=${e.code}`}>{e.nom}</a> : e.nom) : e.bureaux ? <button className="lien" onClick={() => ouvrir(e)}>{e.nom}</button> : e.nom}{e.aVerifier > 0 && <small className="doute">{e.niveau === 4 ? 'PV incohérent' : `${nb(e.aVerifier)} PV incohérents`}</small>}</th>
+                  <td>{e.niveau === 4 ? (e.recus ? 'Oui' : 'Non') : `${nb(e.recus)} / ${nb(e.bureaux)}`}</td><td>{!x ? '–' : q ? `${q} ${pc(e.voix[q], x)}` : 'Égalité'}</td><td>{x ? pc(e.voix[choisie] ?? 0, x) : '–'}</td><td>{pc(e.votants, e.inscrits)}</td></tr>; })}</tbody></table></div></div>
           </>}
-          {t.evolution.length > 1 && <><h2>Évolution au fil des bureaux reçus</h2><Courbe evolution={t.evolution} listes={rang.slice(0, 4).map(([k]) => k)} /></>}
-          <div className="barre"><h2>Détail</h2><div className="actions"><button onClick={exporter}>Télécharger (CSV)</button></div></div>
-          <div className="defile"><table className="detail"><thead><tr><th scope="col">{['Région', 'Département', 'Commune', 'Bureau'][t.enfants[0]?.niveau - 1]}</th><th scope="col">Reçus</th><th scope="col">En tête</th><th scope="col">{choisie}</th><th scope="col">Participation</th></tr></thead>
-            <tbody>{[...t.enfants].sort((a, z) => z.recus - a.recus).slice(0, 400).map((e) => { const x = somme(e.voix), q = enTete(e.voix); return <tr key={e.code} className={e.recus ? '' : 'vide'}>
-              <th scope="row">{e.niveau === 4 ? (publique ? <a href={`/resultats/bureau?scrutin=${s!.id}&code=${e.code}`}>{e.nom}</a> : e.recus ? <a href={`/saisie?scrutin=${s!.id}&bureau=${e.code}`}>{e.nom}</a> : e.nom) : e.bureaux ? <button className="lien" onClick={() => ouvrir(e)}>{e.nom}</button> : e.nom}{e.aVerifier > 0 && <small className="doute">{e.niveau === 4 ? 'PV incohérent' : `${nb(e.aVerifier)} PV incohérents`}</small>}</th>
-              <td>{e.niveau === 4 ? (e.recus ? 'Oui' : 'Non') : `${nb(e.recus)} / ${nb(e.bureaux)}`}</td><td>{!x ? '–' : q ? `${q} ${pc(e.voix[q], x)}` : 'Égalité'}</td><td>{x ? pc(e.voix[choisie] ?? 0, x) : '–'}</td><td>{pc(e.votants, e.inscrits)}</td></tr>; })}</tbody></table></div>
-        </>}
+        </div>
+        <p className="doux">{publique ? publique.mention : "Résultats non officiels, saisis par votre parti d'après les PV. Les PV rejetés ne comptent pas."}{t.total.recus < t.total.bureaux && t.total.recus > 0 && " L'ordre d'arrivée des bureaux influence ces chiffres : ce n'est pas une projection."}{ici.niveau < 3 && t.sieges?.length !== 1 && " Une liste absente d'une circonscription n'y a pas de voix : les scores cumulés ne se comparent pas directement."}</p>
       </div>}
+      {pied}
     </section>
   );
 }
 
+/** Les derniers PV, rafraîchis avec les totaux. */
+function Arrivees({ scrutin, signal }: { scrutin: string; signal: Date | null }) {
+  type Pv = { code: string; nom: string; commune: string; recuLe: string; alertes: string[] };
+  const [l, setL] = useState<Pv[] | null>(null);
+  useEffect(() => { let actif = true; api<{ lignes: Pv[] }>(`/parti/resultats/${scrutin}`).then((r) => actif && setL(r.lignes.slice(0, 6))).catch(() => {}); return () => { actif = false; }; }, [scrutin, signal]);
+  if (!l) return <p className="note">Chargement…</p>;
+  if (!l.length) return <p className="note">Aucun PV pour l&apos;instant.</p>;
+  return <ul className="arrivees">{l.map((x) => <li key={x.code}><a href={`/saisie?scrutin=${scrutin}&bureau=${x.code}`}>{x.nom}</a><time dateTime={x.recuLe}>{new Date(x.recuLe).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}</time><small>{x.commune}{x.alertes.length > 0 && <span className="doute"> · à vérifier</span>}</small></li>)}</ul>;
+}
+
 function Barres({ l, max, total, choisie }: { l: [string, number][]; max: number; total: number; choisie: string }) {
-  return <ul className="barres">{l.map(([k, n]) => <li key={k} className={k === choisie ? 'choisie' : ''}><span>{k}</span><span className="piste"><i style={{ width: `${n / max * 100}%` }} /></span><span><b>{pc(n, total)}</b> {nb(n)}</span></li>)}</ul>;
+  return <ul className="barres">{l.map(([k, n]) => <li key={k} className={k === choisie ? 'choisie' : ''}><span>{k}</span><span className="piste"><i style={{ width: `${n / max * 100}%`, '--teinte': couleur(k) } as CSSProperties} /></span><span><b>{pc(n, total)}</b> {nb(n)}</span></li>)}</ul>;
 }
 
 function SiegesVue({ l }: { l: Sieges[] }) {
@@ -110,10 +128,10 @@ function SiegesVue({ l }: { l: Sieges[] }) {
   return (
     <>
       <h2>Simulation des sièges</h2>
-      <p className="doux">{partiel ? 'Si le dépouillement s’arrêtait aux bureaux reçus. ' : ''}Seule l&apos;autorité compétente proclame les résultats.</p>
-      <p className="sieges">{rang.slice(0, 8).map(([k, n]) => <span key={k}><b>{nb(n)}</b> {k}</span>)}{autres > 0 && <span className="doux"><b>{nb(autres)}</b> pour {rang.length - 8} autres listes</span>}{total > poses && <span className="doux"><b>{nb(total - poses)}</b> non attribués (égalité ou seuil)</span>}</p>
-      {avec.length < l.length && <p className="doux">{nb(l.length - avec.length)} {l.length - avec.length > 1 ? 'circonscriptions' : 'circonscription'} sans aucun résultat reçu, non comptées ici.</p>}
-      <details open={l.length <= 3}><summary>{l.length > 1 ? `Détail des ${avec.length} circonscriptions` : 'Règle appliquée'}</summary><ul className="lignes">{(l.length > 1 ? avec : l).map((c) => <li key={c.id}>
+      <Hemicycle sieges={cumul} total={total} />
+      <p className="sieges">{rang.slice(0, 8).map(([k, n]) => <span key={k}><i style={{ background: couleur(k) }} /><b>{nb(n)}</b> {k}</span>)}{autres > 0 && <span className="doux"><b>{nb(autres)}</b> pour {rang.length - 8} autres listes</span>}{total > poses && <span className="doux"><b>{nb(total - poses)}</b> non attribués</span>}</p>
+      <p className="doux">{partiel ? 'Si le dépouillement s’arrêtait aux bureaux reçus. ' : ''}Seule l&apos;autorité compétente proclame les résultats.{avec.length < l.length && ` ${nb(l.length - avec.length)} ${l.length - avec.length > 1 ? 'circonscriptions' : 'circonscription'} sans résultat, non comptées.`}</p>
+      <details><summary>{l.length > 1 ? `Détail des ${avec.length} circonscriptions` : 'Règle appliquée'}</summary><ul className="lignes">{(l.length > 1 ? avec : l).map((c) => <li key={c.id}>
         <span><b>{c.nom}</b>, {c.total} {c.total > 1 ? 'sièges' : 'siège'}<small>{METHODES[c.methode]}. {nb(c.recus)} bureaux reçus sur {nb(c.bureaux)}.</small></span>
         <span className="droite">{classer(c.sieges).map(([k, n]) => `${k} ${n}`).join(', ') || '–'}{c.recus > 0 && c.nonAttribues > 0 && <small>{c.nonAttribues} non attribués</small>}</span></li>)}</ul></details>
     </>

@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useCallback, useEffect, useState } from 'react';
 import { api } from '../api';
+import { Marque } from '../coque';
 import { Direct, Lieu } from '../espace/direct';
 import { Comparaison } from './comparaison';
 import { Avertissement, nomSource, Partager, ScrutinPublic } from './outils';
@@ -45,7 +46,7 @@ export default function Resultats() {
 
   return (
     <main className="page">
-      <header className="entete"><div><h1>Résultats</h1><span>D&apos;après les procès-verbaux des bureaux de vote</span></div><nav><Link href="/">Carte des bureaux</Link>{s && s.communesPilotes.length > 0 && <Link href="/temoin">Témoigner</Link>}</nav></header>
+      <header className="entete verre"><div className="identite"><Marque /><div><b>Résultats</b><small>D&apos;après les procès-verbaux des bureaux de vote</small></div></div><nav><Link href="/">Carte</Link>{s && s.communesPilotes.length > 0 && <Link href="/temoin">Témoigner</Link>}</nav></header>
       <Avertissement type={s?.type} />
       {erreur && <p className="erreur" role="alert">{erreur}</p>}
       {!l && !erreur && <p className="note">Chargement…</p>}

@@ -7,11 +7,13 @@
     "start": "next start -p 3100"
   },
   "dependencies": {
+    "@fontsource-variable/geist": "^5.3.1",
+    "@vote/commun": "*",
+    "lucide-react": "^1.91.0",
     "maplibre-gl": "^5.0.0",
     "next": "^15.1.0",
     "react": "^19.0.0",
-    "react-dom": "^19.0.0",
-    "@vote/commun": "*"
+    "react-dom": "^19.0.0"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",
