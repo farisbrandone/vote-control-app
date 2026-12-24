@@ -52,7 +52,7 @@ def km(a, b):
     return math.hypot((a[0] - b[0]) * 111.32 * math.cos(math.radians(4)), (a[1] - b[1]) * 110.57)
 
 def load_places():
-    for e in json.load(open(RAW / "osm_centre.json"))["elements"]:
+    for e in json.load(open(RAW / "osm_cameroun.json"))["elements"]:
         t = e.get("tags", {}); c = e.get("center", e)
         if "lat" not in c: continue
         names = {t[k] for k in ("name", "name:fr", "alt_name", "official_name") if t.get(k)}

@@ -7,6 +7,7 @@ correspondent. Sinon elle est « incomplete » : page manquante ou chiffre mal l
 """
 import csv, json, re, sys, unicodedata
 from collections import defaultdict
+from difflib import SequenceMatcher
 from pathlib import Path
 
 def sans(s): return re.sub(r'[^A-Z0-9]', '', unicodedata.normalize('NFKD', s).encode('ascii', 'ignore').decode().upper().replace('|', 'I'))
@@ -21,6 +22,21 @@ def espacer(b, mots):
     dedans.sort(key=lambda m: m[0])
     joint = ' '.join(m[4] for m in dedans)
     if dedans and sans(joint) == sans(txt): return joint.replace('|', 'I')
+    # Lettres presque identiques (une ou deux lues différemment) : on garde le découpage en mots de Tesseract,
+    # mais les lettres de RapidOCR, plus fiables, réparties selon la longueur de chaque mot.
+    proche = SequenceMatcher(None, sans(joint), sans(txt)).ratio() if dedans else 0
+    if proche >= 0.9 and ' ' not in txt.strip() and len(sans(joint)) == len(sans(txt)):
+        # Même longueur : découpage de Tesseract appliqué aux lettres de RapidOCR.
+        sortie, i, brut = [], 0, re.sub(r'\s', '', txt)
+        for m in dedans:
+            n = len(re.sub(r'\s', '', m[4]))
+            sortie.append(brut[i:i + n]); i += n
+        if i == len(brut): return ' '.join(x for x in sortie if x)
+    if dedans and proche >= 0.85 and ' ' not in txt.strip():
+        longueurs, brut, sortie, i = [len(sans(m[4])) for m in dedans], txt.strip(), [], 0
+        if sum(longueurs) == len(sans(brut)) == len(brut):
+            for n in longueurs: sortie.append(brut[i:i + n]); i += n
+            return ' '.join(x for x in sortie if x)
     # Sinon : insérer les espaces de Tesseract dans le texte de RapidOCR, mot par mot quand les lettres concordent.
     s, sortie = txt, []
     for m in dedans:
@@ -34,6 +50,38 @@ def espacer(b, mots):
         else: return txt
     return ' '.join(sortie + ([s] if s else [])).strip()
 
+import math
+from collections import Counter
+LEXIQUE = Counter()
+def apprendre(texte):
+    for m in re.findall(r"[A-Z0-9]+", sans_accent(texte).upper()): 
+        if len(m) >= 2 or m in ('A', 'I', 'D', 'L'): LEXIQUE[m] += 1
+def sans_accent(s): return unicodedata.normalize('NFKD', s).encode('ascii', 'ignore').decode()
+
+COURTS = {'DE', 'DU', 'LA', 'LE', 'ET', 'AU', 'EP', 'GS', 'CS', 'II', 'IV', 'A', 'I', 'D'}
+
+def decouper(texte):
+    """Redécoupe en mots connus les morceaux collés (« ECOLEPUBLIQUEDEATTA » → « ECOLE PUBLIQUE DE ATTA »)."""
+    total = sum(LEXIQUE.values()) or 1
+    def morceau(m):
+        if len(m) < 9 or m in LEXIQUE and LEXIQUE[m] > 20: return m
+        n = len(m); cout = [0.0] + [math.inf] * n; prec = [0] * (n + 1)
+        for j in range(1, n + 1):
+            for i in range(max(0, j - 24), j):
+                w = m[i:j]
+                c = 2 + 0.25 * -math.log(LEXIQUE[w] / total) if LEXIQUE.get(w) and (len(w) > 2 or w in COURTS) and (w != m or LEXIQUE[w] > 20) and len(w) <= 14 else 4.0 + 1.2 * len(w)
+                if cout[i] + c < cout[j]: cout[j], prec[j] = cout[i] + c, i
+        mots, j = [], n
+        while j: mots.append(m[prec[j]:j]); j = prec[j]
+        mots = mots[::-1]
+        # Les lettres inconnues restent collées entre elles.
+        sortie = []
+        for w in mots:
+            if sortie and not LEXIQUE.get(w) and not LEXIQUE.get(sortie[-1]): sortie[-1] += w
+            else: sortie.append(w)
+        return ' '.join(sortie)
+    return re.sub(r"[A-Z0-9]{9,}", lambda x: morceau(x[0]), texte)
+
 def page(d):
     r, mots = d['rapide'], d['tesseract']
     texte = ' '.join(b[4] for b in r)
@@ -45,6 +93,8 @@ def page(d):
     if dep and not departement:
         voisin = [b for b in r if abs(b[1] - dep[1]) < 8 and dep[2] < b[0] < com[0]]
         departement = ' '.join(b[4] for b in sorted(voisin))
+    avant = re.match(r'^(.*?)\s*COMMUNE\s*:', com[4])
+    if avant and avant[1] and not departement: departement = avant[1].strip()
     commune = re.sub(r'^.*COMMUNE\s*:\s*', '', com[4]).strip()
     if not commune:
         voisin = [b for b in r if abs(b[1] - com[1]) < 8 and b[0] > com[2]]
@@ -72,16 +122,22 @@ def page(d):
                 if not t: continue
                 b = [xb, b[1], b[2], b[3], t]
             if b[0] < xr - 8: nom.append(espacer(b, d['tesseract']) if b[4] == t else t)
-            elif b[0] < xe - 25: ress.append(espacer(b, d['tesseract']))
-        lignes.append({'pos': pos, 'nom': re.sub(r'\s+', ' ', ' '.join(nom)).strip(), 'ressorts': ress, 'inscrits': chiffre(a[4])})
-    # Numéros illisibles (souvent les nombres d'un chiffre) : les lignes d'une page se suivent, on les déduit des voisines.
-    for _ in range(2):
-        for i, l in enumerate(lignes):
-            if l['pos'] is not None: continue
-            av = lignes[i - 1]['pos'] if i else None
-            ap = lignes[i + 1]['pos'] if i + 1 < len(lignes) else None
-            if av is not None and (ap is None or ap == av + 2): l['pos'] = av + 1; l['deduit'] = True
-            elif ap is not None and ap > 1 and av is None: l['pos'] = ap - 1; l['deduit'] = True
+            elif b[0] < xe - 25: ress.append(decouper(espacer(b, d['tesseract'])))
+        lignes.append({'pos': pos, 'nom': decouper(re.sub(r'\s+', ' ', ' '.join(nom)).strip()), 'ressorts': ress, 'inscrits': chiffre(a[4])})
+    # Numéro mal lu entre deux bons (le 9 est souvent lu « 6 ») : la ligne prend la seule valeur possible.
+    for i in range(1, len(lignes) - 1):
+        av, ap = lignes[i - 1]['pos'], lignes[i + 1]['pos']
+        if av is not None and ap == av + 2 and lignes[i]['pos'] != av + 1: lignes[i]['pos'] = av + 1; lignes[i]['deduit'] = True
+    # Numéros illisibles : une suite de lignes sans numéro entre deux numéros connus, ou avant le premier,
+    # se numérote seule quand l'écart correspond exactement au nombre de lignes.
+    connus = [i for i, l in enumerate(lignes) if l['pos'] is not None]
+    for a, b in zip(connus, connus[1:]):
+        if lignes[b]['pos'] - lignes[a]['pos'] == b - a:
+            for k in range(a + 1, b): lignes[k]['pos'] = lignes[a]['pos'] + k - a; lignes[k]['deduit'] = True
+    if connus and lignes[connus[0]]['pos'] - connus[0] >= 1:
+        for k in range(connus[0]): lignes[k]['pos'] = lignes[connus[0]]['pos'] - connus[0] + k; lignes[k]['deduit'] = True
+    if connus:
+        for k in range(connus[-1] + 1, len(lignes)): lignes[k]['pos'] = lignes[connus[-1]]['pos'] + k - connus[-1]; lignes[k]['deduit'] = True
     # Une suite qui recule trahit une mauvaise lecture : on n'invente rien, la ligne reste sans numéro.
     for i in range(1, len(lignes)):
         if lignes[i]['pos'] is not None and lignes[i - 1]['pos'] is not None and lignes[i]['pos'] <= lignes[i - 1]['pos']: lignes[i]['pos'] = None
@@ -92,6 +148,16 @@ def page(d):
     return {'cle': (region, departement, commune), 'lignes': lignes, 'total': total, 'fichier': d['fichier']}
 
 def main(dossier, sortie, rapport):
+    # Lexique : noms bien séparés du Centre, puis mots lus séparément par Tesseract sur toutes les pages.
+    racine = Path(__file__).resolve().parent.parent
+    for l in csv.DictReader(open(racine / 'out/bureaux_centre.csv')): apprendre(l['lieu'] + ' ' + l['ressorts'])
+    for f in Path(dossier).glob('*.json'):
+        for m in json.load(open(f))['tesseract']:
+            if m[5] > 80: apprendre(m[4])
+    for w in 'ECOLE PUBLIQUE PRIVEE CATHOLIQUE PROTESTANTE BILINGUE MATERNELLE GROUPE CASE COMMUNAUTAIRE CHEFFERIE HANGAR MARCHE PLACE FOYER CENTRE SANTE EGLISE MOSQUEE LYCEE COLLEGE MAIRIE DE DU DES LA LE LES ET AU CULTURAL COMMUNITY HALL SCHOOL PRIMARY GOVERNMENT GS GBPS GBHS PLATEAU QUARTIER VILLAGE'.split(): LEXIQUE[w] += 500
+    # Un mot qui n'est que l'assemblage de deux mots plus fréquents est une erreur de lecture : on l'oublie.
+    for w in [w for w in LEXIQUE if len(w) >= 6]:
+        if any(LEXIQUE.get(w[:k], 0) > LEXIQUE[w] and LEXIQUE.get(w[k:], 0) > LEXIQUE[w] for k in range(3, len(w) - 2)): del LEXIQUE[w]
     communes = defaultdict(lambda: {'lignes': {}, 'total': None, 'fichiers': [], 'sans_pos': 0})
     for f in sorted(Path(dossier).glob('*.json')):
         p = page(json.load(open(f)))
